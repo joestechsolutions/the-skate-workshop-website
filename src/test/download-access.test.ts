@@ -27,6 +27,22 @@ describe('the download page pass code', () => {
     }
   })
 
+  // The numbers here are made up for the tests. The real code lives only in the Worker's settings.
+  it('a number code opens with or without spaces and dashes in it, and a near miss does not', () => {
+    const number = { ...settings, DOWNLOAD_PASSCODE: '24681357' }
+    for (const code of ['24681357', '2468 1357', '2468-1357', ' 24681357 ']) {
+      expect(accessFor(code, number)).toMatchObject({ ok: true })
+    }
+    for (const code of ['24681358', '2468135', '246813577', '']) {
+      expect(accessFor(code, number)).toEqual({ ok: false, reason: 'wrong' })
+    }
+  })
+
+  it('a code set with dashes or spaces in it is read without them, and still has to be 8 long', () => {
+    expect(accessFor('24681357', { DOWNLOAD_PASSCODE: '2468-1357' })).toMatchObject({ ok: true })
+    expect(accessFor('1234567', { DOWNLOAD_PASSCODE: '1234-567' })).toEqual({ ok: false, reason: 'closed' })
+  })
+
   it('hands out only https links: a missing or odd one is left out', () => {
     expect(accessFor('Kickflip-2026', { DOWNLOAD_PASSCODE: 'Kickflip-2026' })).toEqual({ ok: true, links: { ios: null, android: null } })
     expect(accessFor('Kickflip-2026', { ...settings, DOWNLOAD_IOS_URL: 'http://example.com/ios', DOWNLOAD_ANDROID_URL: 'javascript:alert(1)' })).toEqual({

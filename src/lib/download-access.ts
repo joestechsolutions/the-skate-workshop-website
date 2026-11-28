@@ -4,7 +4,8 @@
 // settings and are sent to a browser only after the right pass code, so reading the page's source shows nothing.
 //
 // Worker settings (set in Cloudflare, never in this repository):
-//   DOWNLOAD_PASSCODE     the pass code; with none set, or one shorter than 8 characters, the page is closed to everyone
+//   DOWNLOAD_PASSCODE     the pass code (the owner, 2026-11-28: "a number like the sign-in code", so 8 digits);
+//                         with none set, or one shorter than 8 characters, the page is closed to everyone
 //   DOWNLOAD_IOS_URL      the iPhone install link (https)
 //   DOWNLOAD_ANDROID_URL  the Android install link (https), optional
 
@@ -15,8 +16,11 @@ export type DownloadAccess = { ok: true; links: DownloadLinks } | { ok: false; r
 
 type Settings = Record<string, string | undefined>
 
-/** What a person typed and what was set, made comparable: no spaces around, and capitals do not matter. */
-const tidy = (value: string) => value.trim().toLowerCase()
+/**
+ * What a person typed and what was set, made comparable: spaces and dashes do not count anywhere ("1234 5678" and
+ * "1234-5678" are the same code as "12345678"), and capitals do not matter.
+ */
+const tidy = (value: string) => value.replace(/[\s-]+/g, '').toLowerCase()
 
 /** Compares every character whatever the result, so the time taken says nothing about how much was right. */
 export function sameCode(given: string, expected: string): boolean {
@@ -37,7 +41,7 @@ function link(value: string | undefined): string | null {
 
 /** Whether this code opens the page, and with which links. Closed when no usable pass code is set. */
 export function accessFor(code: unknown, settings: Settings): DownloadAccess {
-  const expected = (settings.DOWNLOAD_PASSCODE ?? '').trim()
+  const expected = tidy(settings.DOWNLOAD_PASSCODE ?? '')
   if (expected.length < MIN_CODE_LENGTH) return { ok: false, reason: 'closed' }
   if (typeof code !== 'string' || code.length > 200 || !sameCode(code, expected)) return { ok: false, reason: 'wrong' }
   return { ok: true, links: { ios: link(settings.DOWNLOAD_IOS_URL), android: link(settings.DOWNLOAD_ANDROID_URL) } }
