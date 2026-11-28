@@ -4,9 +4,17 @@
 // guesses sent side by side all wait at the same time.
 //
 // The counters are approximate (Cloudflare counts per location and catches up in the background: on the live site
-// the per-visitor one began to refuse after about twenty quick tries, not exactly five). They make guessing slow;
-// what keeps the page shut is the pass code itself, which must be 8 or more characters and not a word a person
-// would guess. Even at the shared limit the whole world gets under 200,000 tries a day.
+// the per-visitor one began to refuse after about twenty quick tries, not exactly five).
+//
+// HOW MUCH THIS HOLDS, plainly. The owner asked for the code to be an 8-digit number like the app's sign-in code
+// (2026-11-28): 100 million possibilities, far fewer than a code of letters and digits. So the shared limit is kept
+// small: 20 tries a minute for everybody together is under 30,000 a day in one Cloudflare location, which puts an
+// even chance of a lucky guess years away from one region. Someone spreading guesses over many regions at once gets
+// that many times more, so weeks of sustained effort, not years. What a lucky guess wins is the install link of a
+// test build; inside the app a stranger still sees nothing of a crew until a coach says yes. If that is ever not
+// enough: a longer number, or one code per invited person with a strict count kept in a database.
+// The small shared limit has a price: a few machines sending wrong codes can keep invited people out for as long
+// as they keep at it. For a page a dozen invited people use once, that is the better side to err on.
 
 export type Counter = { limit(options: { key: string }): Promise<{ success: boolean }> }
 export type Counters = { DOWNLOAD_TRIES_PER_VISITOR?: Counter; DOWNLOAD_TRIES_ALL?: Counter }
