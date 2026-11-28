@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Privacy Policy</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: November 27, 2026
+              Last Updated: November 28, 2026
             </p>
           </div>
         </div>
@@ -124,21 +124,24 @@ export default function PrivacyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Your Privacy Rights</h2>
                 <p className="text-ink-muted leading-relaxed mb-4">
-                  Email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> to ask what we hold about you, request a copy, ask for a correction, or ask for deletion of your active account data. If you're in California, the UK, or the EU, these are rights you have in law; we'll do it either way.
+                  You can delete your account in the app: open Settings, then Delete account. A skater&apos;s account is deleted right away: videos and voice notes first, then conversations and progress, then the sign-in. A coach&apos;s account holds other people&apos;s conversations and clips, so a coach asks in the app and we delete it by hand within 30 days and email when it is done.
+                </p>
+                <p className="text-ink-muted leading-relaxed mb-4">
+                  You can also email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> to ask what we hold about you, request a copy, ask for a correction, or ask for deletion. If you&apos;re in California, the UK, or the EU, these are rights you have in law; we&apos;ll do it either way.
                 </p>
               </div>
 
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Children's Privacy</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  Many athletes on this platform are minors, using the app through a coach they already train with in person. The app does not verify age at signup and has no parental-consent flow — we are not claiming otherwise. We do not knowingly maintain an account for a child under 13. If you're a parent or guardian and believe your child under 13 has an account, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
+                  Many athletes on this platform are minors, using the app through a coach they already train with in person. Sign-up asks for a birthday, and we keep the birth year. A skater who is 13 or older sets up their own account. For a skater under 13, a parent or guardian sets the account up with them: the adult adds their own name and email and agrees to the Terms and this policy for the child, and we keep that name and email with the account. We rely on what is entered: we do not check anyone&apos;s age or identity against documents. We do not knowingly maintain an account for a child under 13 without a parent or guardian&apos;s agreement. If you&apos;re a parent or guardian and believe your child has an account you did not agree to, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
                 </p>
               </div>
 
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Data Retention</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  We keep your account data in our active systems while your account is active. If you ask us to delete your account, we remove your personal information and content from those systems within a reasonable time, except where we're required to keep something by law.
+                  We keep your account data in our active systems while your account is active. When an account is deleted, its content and personal information are removed from those systems. What cannot be removed at once: database backups, until they age out; a bug report that was already turned into a ticket; crash reports. Two things stay on purpose: a clip your coach turned into one of their drills stays as the coach&apos;s drill, and the record of a safety report stays until that report&apos;s own end date. We also keep anything the law requires us to keep.
                 </p>
               </div>
 
