@@ -10,6 +10,8 @@ type Links = { ios: string | null; android: string | null }
 
 /** `children` is what people without a pass code see under the field (the email form); it goes away once the page is open. */
 export default function DownloadGate({ children }: { children?: React.ReactNode }) {
+  // The code is a number like the app's sign-in code, so a phone shows its number pad and the digits stay readable
+  // while typing. (If the code ever holds letters again, take inputMode="numeric" off the field.)
   const [code, setCode] = useState('')
   const [checking, setChecking] = useState(false)
   const [wrong, setWrong] = useState(false)
@@ -88,7 +90,8 @@ export default function DownloadGate({ children }: { children?: React.ReactNode 
           <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" aria-hidden="true" />
           <input
             id="pass-code"
-            type="password"
+            type="text"
+            inputMode="numeric"
             value={code}
             onChange={(event) => {
               setCode(event.target.value)
