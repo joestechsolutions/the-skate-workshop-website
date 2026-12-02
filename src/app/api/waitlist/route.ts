@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isEmailInWaitlist, addToWaitlist } from "@/lib/waitlist-store";
+import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
 
 // Waitlist signups land in Supabase (public.waitlist in The Skate Workshop's own
 // project). This used to write a JSON file under process.cwd() (which silently
@@ -16,9 +17,28 @@ const waitlistSchema = z.object({
   name: z.string().optional(),
 });
 
+const joined = (email: string) =>
+  NextResponse.json(
+    {
+      success: true,
+      message: "Successfully joined the waitlist!",
+      email,
+    },
+    { status: 200 }
+  );
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+
+    // Invisible bot check (src/lib/bot-check.ts). A caught bot gets the normal
+    // success response, and nothing is looked up or stored.
+    const drop = dropReason(body);
+    if (drop) {
+      console.warn(`[bot-check] /api/waitlist: dropped a post (${drop})`);
+      const sent = (body as { email?: unknown }).email;
+      return joined(typeof sent === "string" ? sent.trim().toLowerCase() : "");
+    }
 
     const validatedData = waitlistSchema.parse(body);
     const email = validatedData.email.trim().toLowerCase();
@@ -31,16 +51,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await addToWaitlist(email, validatedData.name);
+    // A name that looks like random letters is stored and flagged, never dropped.
+    const flags = reviewFlags(body, validatedData.name);
+    if (flags.length) console.warn(`[bot-check] /api/waitlist: stored a signup, ${flagLabel(flags)}`);
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Successfully joined the waitlist!",
-        email,
-      },
-      { status: 200 }
-    );
+    await addToWaitlist(email, validatedData.name, flags);
+
+    return joined(email);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(

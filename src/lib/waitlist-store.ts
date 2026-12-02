@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { flagLabel } from "@/lib/bot-check";
 
 // Server-only Supabase client using the service-role key. The waitlist table has
 // RLS on with no policies, so this is the only key that can read or write it —
@@ -40,14 +41,18 @@ export async function isEmailInWaitlist(email: string): Promise<boolean> {
   return (data ?? []).length > 0;
 }
 
+// `flags` come from the bot check (src/lib/bot-check.ts). The table has no flag
+// column, so a flagged signup says so in `source`, e.g.
+// "website (flagged: random-letters name)". A clean signup keeps "website".
 export async function addToWaitlist(
   email: string,
-  name?: string
+  name?: string,
+  flags: string[] = []
 ): Promise<void> {
   const { error } = await getSupabaseAdmin().from("waitlist").insert({
     email,
     name: name || null,
-    source: "website",
+    source: flags.length ? `website (${flagLabel(flags)})` : "website",
   });
 
   if (error) throw new Error(`Failed to store waitlist signup: ${error.message}`);

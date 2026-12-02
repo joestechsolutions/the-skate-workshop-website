@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, Loader2, Mail, User, FileText, MessageSquare, Tag, Briefcase, Wrench } from 'lucide-react'
 import confetti from 'canvas-confetti'
 import { CONFETTI_COLORS } from '@/lib/brand'
+import { BotCheckField, useBotCheck } from '@/components/BotCheckField'
 
 // Validation schema
 const contactSchema = z.object({
@@ -24,6 +25,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const { honeypot, stamp } = useBotCheck()
 
   const {
     register,
@@ -71,7 +73,7 @@ export default function ContactPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(stamp(data)),
       })
 
       if (!response.ok) {
@@ -192,6 +194,7 @@ export default function ContactPage() {
                   onSubmit={handleSubmit(onSubmit)}
                   className="bg-gradient-to-br from-surface/80 to-surface/60 backdrop-blur-lg rounded-2xl p-8 md:p-12 border border-line"
                 >
+                  <BotCheckField inputRef={honeypot} />
                   <div className="space-y-6">
                     {/* Name and Email - Two Column Grid */}
                     <div className="grid md:grid-cols-2 gap-6">

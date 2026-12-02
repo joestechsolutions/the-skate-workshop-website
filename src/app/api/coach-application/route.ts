@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/waitlist-store";
+import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
 
 // Coach applications land in Supabase (public.coach_applications in The Skate
 // Workshop's own project). This used to email via nodemailer/SMTP over raw TCP,
@@ -19,26 +20,43 @@ const coachApplicationSchema = z.object({
     .min(10, "Please tell us why you want to join (at least 10 characters)"),
 });
 
+const received = () =>
+  NextResponse.json(
+    {
+      success: true,
+      message: "Application received! We'll be in touch soon.",
+    },
+    { status: 200 }
+  );
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
+    // Invisible bot check (src/lib/bot-check.ts). A caught bot gets the normal
+    // success response, and nothing is stored.
+    const drop = dropReason(body);
+    if (drop) {
+      console.warn(`[bot-check] /api/coach-application: dropped a post (${drop})`);
+      return received();
+    }
+
     // Validate the request body
     const validatedData = coachApplicationSchema.parse(body);
 
+    // A name that looks like random letters is stored and flagged, never dropped.
+    const flags = reviewFlags(body, validatedData.fullName);
+    if (flags.length) {
+      console.warn(`[bot-check] /api/coach-application: stored an application, ${flagLabel(flags)}`);
+    }
+
     const { error } = await getSupabaseAdmin()
       .from("coach_applications")
-      .insert({ payload: validatedData });
+      .insert({ payload: flags.length ? { ...validatedData, flagged: flags } : validatedData });
 
     if (error) throw new Error(error.message);
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Application received! We'll be in touch soon.",
-      },
-      { status: 200 }
-    );
+    return received();
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(

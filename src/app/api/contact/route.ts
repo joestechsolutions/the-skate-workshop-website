@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/waitlist-store";
+import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
 
 // Contact form submissions land in Supabase (public.contact_submissions in The
 // Skate Workshop's own project). This used to email via nodemailer/SMTP over raw
@@ -24,32 +25,51 @@ const contactSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
+const received = () =>
+  NextResponse.json(
+    {
+      success: true,
+      message: "Message received! We'll get back to you soon.",
+    },
+    { status: 200 }
+  );
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
+    // Invisible bot check (src/lib/bot-check.ts). A caught bot gets the normal
+    // success response, and nothing is stored.
+    const drop = dropReason(body);
+    if (drop) {
+      console.warn(`[bot-check] /api/contact: dropped a post (${drop})`);
+      return received();
+    }
+
     // Validate the request body
     const validatedData = contactSchema.parse(body);
+
+    // A name that looks like random letters is stored and flagged, never dropped.
+    // The table has no flag column, so the flag leads the subject, where it is read.
+    const flags = reviewFlags(body, validatedData.name);
+    if (flags.length) console.warn(`[bot-check] /api/contact: stored a message, ${flagLabel(flags)}`);
+    const subject = flags.length
+      ? `[${flagLabel(flags)}] ${validatedData.subject}`
+      : validatedData.subject;
 
     const { error } = await getSupabaseAdmin()
       .from("contact_submissions")
       .insert({
         name: validatedData.name,
         email: validatedData.email,
-        subject: validatedData.subject,
+        subject,
         inquiry_type: validatedData.inquiryType,
         message: validatedData.message,
       });
 
     if (error) throw new Error(error.message);
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Message received! We'll get back to you soon.",
-      },
-      { status: 200 }
-    );
+    return received();
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
