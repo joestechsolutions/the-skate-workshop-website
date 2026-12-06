@@ -26,7 +26,7 @@ check() {
 }
 
 echo "smoke: $BASE"
-for page in / /about /coaches /contact /download /features /pricing /privacy /terms; do
+for page in / /about /coaches /contact /download /features /pricing /privacy /terms /delete-account; do
   check 200 "$page" "$BASE$page"
 done
 check 404 "unknown path" "$BASE/smoke-check-$(date +%s)-does-not-exist"

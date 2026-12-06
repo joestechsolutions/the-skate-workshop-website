@@ -110,6 +110,11 @@ export default function Footer() {
                   Terms of Service
                 </Link>
               </li>
+              <li>
+                <Link href="/delete-account" className="text-ink-muted hover:text-white transition-colors text-sm">
+                  Delete Your Account
+                </Link>
+              </li>
               <li className="pt-2 border-t border-line">
                 <a href="mailto:privacy@theskateworkshop.app" className="text-ink-muted hover:text-white transition-colors text-sm">
                   Privacy Inquiries
