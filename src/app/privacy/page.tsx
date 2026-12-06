@@ -41,12 +41,12 @@ export default function PrivacyPage() {
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Account information</h3>
                 <p className="text-ink-muted leading-relaxed mb-4">
-                  Creating an account requires an email address, handled by our authentication provider (Supabase Auth) via a one-time sign-in code — no password. You choose a display name and a role — athlete or coach. Coaches are identified by a coach code; athletes optionally enter one to link to a specific coach.
+                  Creating an account requires an email address, handled by our authentication provider (Supabase Auth) via a one-time sign-in code — no password. You choose a display name and a role — athlete or coach. Coaches are identified by a coach code; a skater asks to join a coach&apos;s crew and the coach says yes.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Training content and messages</h3>
                 <p className="text-ink-muted leading-relaxed">
-                  Videos, photos, and text or voice messages you send to your matched coach or athlete are stored to deliver that feature. Messages are visible only to you and the coach or athlete you're paired with — never to your crew, other athletes, or other coaches. Our own staff can access data, including messages, only where needed to investigate a report, keep someone safe, fix a technical problem, or comply with the law.
+                  Videos, photos, and text or voice messages you send to your matched coach or athlete are stored to deliver that feature. Messages are visible only to you and the coach or athlete you're paired with — never to your crew, other athletes, or other coaches — with one exception you choose: a parent&apos;s weekly email (below). The app also records when a clip was watched and when a conversation was last read, and shows that to the other person in the conversation (for example &quot;Willy watched it&quot;). Our own staff can access data, including messages, only where needed to investigate a report, keep someone safe, fix a technical problem, or comply with the law.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Sharing a clip or milestone with your crew</h3>
@@ -56,7 +56,17 @@ export default function PrivacyPage() {
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Photos</h3>
                 <p className="text-ink-muted leading-relaxed">
-                  You can set a profile photo, and the in-app feedback tool can attach a screenshot from your photo library if you choose to include one when reporting a problem.
+                  You can set a profile photo. It is stored so that anyone with its link can open it, and it is shown to your coach and your crew. The in-app feedback tool can attach a screenshot from your photo library if you choose to include one when reporting a problem.
+                </p>
+
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">A parent&apos;s weekly email (optional)</h3>
+                <p className="text-ink-muted leading-relaxed">
+                  A skater can add a parent or guardian&apos;s email in Settings. That person then gets one email a week about the skater&apos;s training: the coach&apos;s written notes in full, voice notes and drawings named but not included, the clips sent and shared that week (as lines, never the videos), sessions and tricks landed. The skater&apos;s own messages are only counted, never quoted. The email has a link to stop it, and the skater can clear the address in Settings at any time.
+                </p>
+
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">Reports and blocks</h3>
+                <p className="text-ink-muted leading-relaxed">
+                  If you report a person or something they sent, we store the kind of report, the reason, a note if you write one, and who reported. A person on our team reads it; reports do not go to the coach. If you block someone, we store that block and hide them from you.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Push notifications</h3>
@@ -66,12 +76,12 @@ export default function PrivacyPage() {
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Crash reports, diagnostics, and bug reports</h3>
                 <p className="text-ink-muted leading-relaxed">
-                  The app uses Sentry to capture crash reports and errors, and runs light performance diagnostics (page-load and navigation timing) on a sample of sessions, so we can find and fix problems — this does not include session recordings or screenshots of your screen. The in-app feedback tool sends your device name and model, OS version, app version, and the screen you were on, plus whatever you write and an optional screenshot, to a private GitHub issue — Slack gets only a link and a report ID, not your device details or what you wrote.
+                  The app uses Sentry to capture crash reports and errors, and runs light performance diagnostics (page-load and navigation timing) on a sample of sessions, so we can find and fix problems — this does not include session recordings or screenshots of your screen. A crash report can include the addresses of the requests the app made just before the problem, which can contain your account&apos;s id, and Sentry sees your phone&apos;s internet address. The in-app feedback tool sends your device name and model, OS version, app version, and the screen you were on, plus whatever you write and an optional screenshot, to a private GitHub issue — Slack gets only a link and a report ID, not your device details or what you wrote.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Maps and place search</h3>
                 <p className="text-ink-muted leading-relaxed">
-                  The park map is drawn by Google Maps on app builds that carry it, and by OpenFreeMap (from OpenStreetMap data) on older ones: when you open the map, your phone asks that service for the area on screen. When you search the map, the words you type and the rough area the map is showing go to Photon, a place search run by komoot. Each of them sees your phone&apos;s internet address, as any website does. None receives your name, your email or anything from your account. What Google does with what it receives is covered by the <a href="https://policies.google.com/privacy" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Google Privacy Policy</a>, and using the map means accepting the <a href="https://maps.google.com/help/terms_maps.html" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Google Maps/Google Earth Additional Terms of Service</a>. The app does not read where your phone is, so it sends no location of yours to any of them.
+                  The park map is drawn by Google Maps on app builds that carry it, and by OpenFreeMap (from OpenStreetMap data) on older ones: when you open the map, your phone asks that service for the area on screen. When you search the map, the words you type and the rough area the map is showing go to Photon, a place search run by komoot. Each of them sees your phone&apos;s internet address, as any website does. Google&apos;s map also collects details of the device, crash data, its own pseudonymous id and how the map is moved, as Google describes for its Maps SDK, and park photos load from Google. None receives your name, your email or anything from your account. What Google does with what it receives is covered by the <a href="https://policies.google.com/privacy" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Google Privacy Policy</a>, and using the map means accepting the <a href="https://maps.google.com/help/terms_maps.html" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Google Maps/Google Earth Additional Terms of Service</a>. The app does not read where your phone is, so it sends no location of yours to any of them.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">What we do not collect in the app</h3>
@@ -91,7 +101,7 @@ export default function PrivacyPage() {
                   <li><strong className="text-white">Waitlist:</strong> name and email</li>
                 </ul>
                 <p className="text-ink-muted leading-relaxed mt-4">
-                  These are sent by email through our provider (Hostinger), and a submission may also be logged on our server. This website also runs Vercel Analytics, which counts page views without cookies and without building a profile of you.
+                  These are stored in our database (Supabase). This website runs no analytics.
                 </p>
               </div>
 
@@ -105,8 +115,8 @@ export default function PrivacyPage() {
                   <li>Sentry — crash reports and performance diagnostics</li>
                   <li>Expo / EAS — app builds, over-the-air updates, and delivering push notifications through Apple and Google's own push services</li>
                   <li>GitHub and Slack — in-app bug reports become a private GitHub issue and a Slack notification, visible to us only</li>
-                  <li>Vercel — hosting and analytics for this website</li>
-                  <li>Hostinger — sends the email for this website's forms</li>
+                  <li>Cloudflare — hosting for this website</li>
+                  <li>Resend — sends the sign-in code emails and the parent&apos;s weekly email</li>
                 </ul>
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Legal requirements</h3>
                 <p className="text-ink-muted leading-relaxed">
