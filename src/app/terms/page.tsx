@@ -3,10 +3,10 @@ import { Metadata } from 'next'
 
 // Written from what the app actually does. The language shared with the app
 // (user content, messaging) is kept in step with the app's app/legal.tsx. The
-// age and children sections describe the app's actual state — no age
-// verification at signup, no parental-consent capture (verified against the
-// app repo's src/types/database.ts and app/legal.tsx on 2026-10-26) — and
-// must change WITH the app, never ahead of it.
+// age and children sections describe the app's actual state (13 and over only:
+// sign-up asks a birthday and makes no account under 13, from release 1.0,
+// joestechsolutions/the-skate-workshop#356) and must change WITH the app,
+// never ahead of it.
 
 export const metadata: Metadata = {
   title: 'Terms of Service | The Skate Workshop',
@@ -21,7 +21,7 @@ export default function TermsPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Terms of Service</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: November 27, 2026
+              Last Updated: December 6, 2026
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function TermsPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">If you're under 18</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  Many athletes on this platform are minors. If you are under 18, a parent or guardian must agree to these Terms on your behalf, and is responsible for your use of the Service. The app does not currently verify age at signup; a parent or guardian who allows a minor to use the Service is agreeing to these Terms for them.
+                  You must be 13 or older to use the Service. Many athletes on this platform are teenagers. If you are 13 to 17, a parent or guardian must agree to these Terms on your behalf, and is responsible for your use of the Service. Sign-up asks for a birthday and does not create an account for anyone under 13; it does not check anyone&apos;s age against documents. A parent or guardian who allows a teenager to use the Service is agreeing to these Terms for them.
                 </p>
               </div>
 

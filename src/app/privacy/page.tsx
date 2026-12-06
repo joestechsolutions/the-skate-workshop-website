@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Privacy Policy</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: November 28, 2026
+              Last Updated: December 6, 2026
             </p>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Children's Privacy</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  Many athletes on this platform are minors, using the app through a coach they already train with in person. Sign-up asks for a birthday, and we keep the birth year. A skater who is 13 or older sets up their own account. For a skater under 13, a parent or guardian sets the account up with them: the adult adds their own name and email and agrees to the Terms and this policy for the child, and we keep that name and email with the account. We rely on what is entered: we do not check anyone&apos;s age or identity against documents. We do not knowingly maintain an account for a child under 13 without a parent or guardian&apos;s agreement. If you&apos;re a parent or guardian and believe your child has an account you did not agree to, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
+                  The Skate Workshop is for people 13 and older. Many athletes on this platform are teenagers, using the app through a coach they already train with in person. Sign-up asks for a birthday, and we keep the birth year. If the birthday shows someone under 13, the app does not create an account and deletes the sign-in that was just started. We rely on what is entered: we do not check anyone&apos;s age or identity against documents. We do not knowingly keep an account for a child under 13. If you&apos;re a parent or guardian and believe a child under 13 has an account, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
                 </p>
               </div>
 
