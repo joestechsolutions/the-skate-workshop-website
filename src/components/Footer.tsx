@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Wrench, Target, MapPin, Utensils, Flag } from 'lucide-react'
+import StoreButtons from '@/components/StoreButtons'
 
 export default function Footer() {
   return (
@@ -38,8 +39,10 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-ink-muted text-sm font-body">
-              Mobile skateboarding coaching app from Olympic-level coach Willy Santos
+              Mobile skateboarding coaching app from coach Willy Santos
             </p>
+            <h3 className="font-heading text-white mt-6 mb-4">Get the app</h3>
+            <StoreButtons size="sm" />
           </div>
 
           {/* Platform */}
@@ -58,7 +61,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/download" className="text-ink-muted hover:text-white transition-colors text-sm">
-                  Join the beta
+                  Get the app
                 </Link>
               </li>
             </ul>

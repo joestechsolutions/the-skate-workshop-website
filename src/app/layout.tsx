@@ -13,9 +13,9 @@ const splineSans = Spline_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://theskateworkshop.app'),
-  title: 'The Skate Workshop App | Mobile Skateboarding Coaching from a Coach of Olympians',
+  title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
   description: 'Train with Willy Santos, working with Commission Skateboard France with 30+ years of experience. Mobile skateboarding coaching app featuring video analysis, session booking, and a 137-trick library.',
-  keywords: 'skateboarding app, mobile skate training, skateboarding coaching, elite skate training, Olympic skateboard coach, Willy Santos, professional skateboarding, skate lessons',
+  keywords: 'skateboarding app, mobile skate training, skateboarding coaching, elite skate training, Willy Santos, professional skateboarding, skate lessons',
   authors: [{ name: 'The Skate Workshop App' }],
   icons: {
     icon: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-    description: 'Train with Willy Santos, coach of Olympic athletes. Mobile skateboarding coaching app with video analysis, progress tracking, and expert guidance.',
+    description: 'Train with Willy Santos. Mobile skateboarding coaching app with video analysis, progress tracking, and expert guidance.',
     url: 'https://theskateworkshop.app',
     siteName: 'The Skate Workshop App',
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-    description: 'Train with Willy Santos, coach of Olympic athletes. Mobile app for skaters.',
+    description: 'Train with Willy Santos. Mobile app for skaters.',
     images: ['/og-image.png'],
   },
 }

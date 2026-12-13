@@ -11,15 +11,17 @@ vi.mock('next/image', () => ({
 }))
 
 describe('Navigation Button Styles', () => {
-  it('should have the new primary button style for the Join Waitlist CTA', () => {
+  it('should have the primary button style for the Get the app CTA, pointing at /download', () => {
     render(<Navigation />)
     
-    // Find the "JOIN WAITLIST" button in the desktop nav
-    // Note: It's rendered twice (mobile and desktop), we'll check both if needed
-    const joinButtons = screen.getAllByText(/JOIN WAITLIST/i)
-    
+    // The "GET THE APP" button (was JOIN WAITLIST until the 2026-12-12 refresh); rendered twice (mobile and desktop)
+    const joinButtons = screen.getAllByText(/GET THE APP/i)
+    expect(joinButtons).toHaveLength(2)
+    expect(screen.queryByText(/WAITLIST/i)).toBeNull()
+
     joinButtons.forEach(button => {
       const parentLink = button.closest('a')
+      expect(parentLink?.getAttribute('href')).toBe('/download')
       // The shipped primary CTA: brand-primary background, white text
       // (updated 2026-10-03 from the older white-bg/black-text guideline,
       // which the live site no longer uses).

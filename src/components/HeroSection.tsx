@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { useRef } from 'react'
+import StoreButtons from '@/components/StoreButtons'
 
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion()
@@ -92,15 +93,15 @@ export default function HeroSection() {
         className="absolute inset-0 z-0"
       >
         <Image
-          src="https://theresandiego.com/wp-content/uploads/Willy-Santos-5.jpg"
-          alt="Willy Santos skateboarding"
+          src="/images/action/IMG_0432.jpeg"
+          alt="Willy Santos coaching a skater at a skatepark"
           fill
           className="object-cover object-center"
           priority
           quality={90}
         />
-        {/* Lighter overlay for better visibility of the photo (30% instead of 60%) */}
-        <div className="absolute inset-0 bg-black/30"></div>
+        {/* The park photo is bright (open sky), so the overlay is darker than the old photo's 30% to keep the words readable */}
+        <div className="absolute inset-0 bg-black/65"></div>
       </motion.div>
       
       <div className="section-container relative z-10" id="main-content">
@@ -140,16 +141,9 @@ export default function HeroSection() {
             variants={buttonContainerVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-start w-full sm:w-auto"
+            className="flex flex-col gap-4 items-stretch sm:items-start w-full sm:w-auto"
           >
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
-              <Link
-                href="/download"
-                className="btn-primary text-base sm:text-lg px-8 sm:px-12 py-4 sm:py-5 w-full sm:w-auto text-center block"
-              >
-                Join the Community
-              </Link>
-            </motion.div>
+            <StoreButtons />
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
               <Link
                 href="/about"
