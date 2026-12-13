@@ -5,7 +5,7 @@ import TwemojiWrapper from '@/components/Twemoji'
 
 export const metadata: Metadata = {
   title: 'About Willy Santos',
-  description: 'Meet Willy Santos. 30+ years. Commission Skateboard France.',
+  description: 'Meet Willy Santos: pro skater, coach with Commission Skateboard France, and the man behind Willy\'s Workshop.',
 }
 
 export default function AboutPage() {
@@ -22,7 +22,7 @@ export default function AboutPage() {
                 World Class <span className="text-brand-primary">Skate Mentor</span>
               </h1>
               <p className="text-body-lg text-white/80 mb-8 max-w-xl">
-                Hey, I'm Willy Santos. I've been coaching for over 30 years, working with Commission Skateboard France and X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
+                Hey, I'm Willy Santos. I coach exclusively with Commission Skateboard France and have worked with X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
               </p>
             </div>
 
@@ -130,27 +130,49 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* WILLY'S WORKSHOP */}
+      {/* WILLY'S WORKSHOP: his brands. DRAFT wording from his own public material (willysworkshop.com,
+          YouTube @TheWillysworkshop, Frank151 interview 2026-03-09); Willy may correct it later. */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-white/60 uppercase tracking-widest text-sm mb-8">When I'm not coaching</p>
-            
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <p className="text-white/60 uppercase tracking-widest text-sm mb-8">When I&apos;m not coaching</p>
             <h2 className="text-display-lg font-heading text-white mb-8">
-              I love building <span className="text-brand-primary">custom skateboards</span>
+              I run the <span className="text-brand-primary">Workshop</span>
             </h2>
-            
-            <p className="text-body-lg text-white/80 mb-8 max-w-2xl mx-auto">
-              Skateboarding has always been about creativity and personal expression. In my workshop, I craft custom boards for skaters who want something that's uniquely theirs. It's another way I get to be part of the skating community.
+            <p className="text-body-lg text-white/80 max-w-2xl mx-auto">
+              Willy&apos;s Workshop is my brand, from the streets of the Philippines to the skate spots of San Diego. A few other things grew out of it with my crew.
             </p>
-            
-            <Link 
-              href="https://willysworkshop.com/" 
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+            {[
+              { name: "Willy's Workshop", text: "The main one: Workshop decks, artist series and team models, plus apparel and accessories.", href: "https://willysworkshop.com/" },
+              { name: "Skate Warz", text: "Curb battles. We were skating curbs anyway, so we turned it into a game of SKATE. We're in season five now.", href: "https://www.instagram.com/skate_warz/" },
+              { name: "Couch Curbs", text: "The best-selling pillow for skateboarders.", href: "https://www.instagram.com/couchcurbs/" },
+              { name: "Kain Tayo Day", text: "A celebration of the Filipino spirit. There's a Skate Warz game of SKATE, and we collect Balikbayan boxes to help build skateparks for kids in the Philippines.", href: "https://www.instagram.com/kaintayoday/" },
+              { name: "Team France", text: "I coach under the flag of Team France, exclusively with Commission Skateboard France.", href: "https://www.instagram.com/commission_skateboard_france/" },
+            ].map((brand) => (
+              <a
+                key={brand.name}
+                href={brand.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border-l-2 border-brand-primary pl-6 block"
+              >
+                <h3 className="text-h4 font-heading text-white mb-3 group-hover:underline decoration-brand-primary underline-offset-2">{brand.name}</h3>
+                <p className="text-body-sm text-white/60">{brand.text}</p>
+              </a>
+            ))}
+          </div>
+
+          <div className="text-center mt-16">
+            <Link
+              href="https://willysworkshop.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary text-lg px-12 py-4 inline-block"
             >
-              Check out my workshop
+              Check out the Workshop
             </Link>
           </div>
         </div>

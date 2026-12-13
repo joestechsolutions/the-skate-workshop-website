@@ -27,7 +27,7 @@ export default function HomePage() {
                 Coaching that <span className="text-brand-primary">actually helps</span>
               </h2>
               <p className="text-body text-white/70 max-w-xl">
-                Whether you're just starting out or looking to nail that next trick, I'm here to help. We'll work together with video breakdowns, progress tracking, and personal feedback. I've been skating and coaching for over 30 years, and I genuinely love helping people get better at this amazing sport.
+                Whether you're just starting out or looking to nail that next trick, I'm here to help. We'll work together with video breakdowns, progress tracking, and personal feedback. I genuinely love helping people get better at this amazing sport.
               </p>
             </div>
             <div className="relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group">
@@ -114,10 +114,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="max-w-4xl">
               <h2 className="text-display-lg font-heading text-white mb-12">
-                30+ years of experience <span className="text-brand-primary">helping skaters grow</span>
+                Pro skater, coach, <span className="text-brand-primary">helping skaters grow</span>
               </h2>
               <p className="text-body-lg text-white/70 max-w-2xl mb-8">
-                I'm Willy Santos, and I've been incredibly fortunate to work with some amazing skaters over the past 30+ years. But honestly, what I love most is helping everyday skaters discover the joy of progression.
+                I'm Willy Santos, and I've been incredibly fortunate to work with some amazing skaters. But honestly, what I love most is helping everyday skaters discover the joy of progression.
               </p>
               <Link href="/about" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light text-lg font-heading tracking-wide">
                 Get to know me better →
