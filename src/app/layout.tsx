@@ -14,7 +14,7 @@ const splineSans = Spline_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://theskateworkshop.app'),
   title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-  description: 'Train with Willy Santos, coaching exclusively with Commission Skateboard France. Mobile skateboarding coaching app featuring video analysis, session booking, and a 137-trick library.',
+  description: 'Train with Willy Santos, coach with Commission Skateboard France and athletes around the world. Mobile skateboarding coaching app featuring video analysis, session booking, and a 137-trick library.',
   keywords: 'skateboarding app, mobile skate training, skateboarding coaching, elite skate training, Willy Santos, professional skateboarding, skate lessons',
   authors: [{ name: 'The Skate Workshop App' }],
   icons: {
