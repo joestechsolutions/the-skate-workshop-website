@@ -115,23 +115,23 @@ export default function CoachesPage() {
 
           <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
             <div className="border-l-2 border-brand-primary pl-6">
-              <h3 className="text-h4 font-heading text-white mb-3">Fair Partnership</h3>
+              <h3 className="text-h4 font-heading text-white mb-3">Fair Partnership <span className="text-brand-primary text-sm uppercase tracking-widest">Coming soon</span></h3>
               <p className="text-body-sm text-white/60">
-                You keep 70% of what you earn because your coaching is the heart of what we do. I'll handle the technology so you can focus on what you love.
+                We're working out how coaches will earn through the app. Apply now and we'll share the terms with you before anything is agreed.
               </p>
             </div>
 
             <div className="border-l-2 border-brand-primary pl-6">
               <h3 className="text-h4 font-heading text-white mb-3">Great Tools</h3>
               <p className="text-body-sm text-white/60">
-                I've spent years developing tools that actually help - video analysis, progress tracking, and reporting features that make coaching easier and more effective.
+                Draw on your skaters' clips, talk over them, slow down the part that matters, and see every skater's tricks on one sheet.
               </p>
             </div>
 
             <div className="border-l-2 border-brand-primary pl-6">
-              <h3 className="text-h4 font-heading text-white mb-3">Supportive Network</h3>
+              <h3 className="text-h4 font-heading text-white mb-3">Supportive Network <span className="text-brand-primary text-sm uppercase tracking-widest">Coming soon</span></h3>
               <p className="text-body-sm text-white/60">
-                Join a community of coaches who genuinely care about helping skaters. We'll support each other and share what works.
+                We're building a network of coaches who care about helping skaters, to support each other and share what works.
               </p>
             </div>
           </div>

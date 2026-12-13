@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: 'Features | The Skate Workshop',
-  description: 'Video analysis. Trick tracking. Battles. Built for skaters.',
+  description: 'Video analysis. Trick tracking. Built for skaters.',
 }
 
 export default function FeaturesPage() {
@@ -34,7 +34,7 @@ export default function FeaturesPage() {
                 Expert <span className="text-brand-primary">video analysis</span>
               </h2>
               <p className="text-body text-white/70 mb-8">
-                Send me your clips and I'll give you helpful, specific feedback to improve your technique. I'll break it down frame by frame, draw on your videos, and send you voice notes with tips that are just for you.
+                Send me your clips and I'll give you helpful, specific feedback to improve your technique. I'll slow down the part that matters, draw on your videos, and send you voice notes with tips that are just for you.
               </p>
               <p className="text-body-sm text-white/50">
                 Slow motion playback • Drawing tools • Personal voice notes
@@ -73,10 +73,10 @@ export default function FeaturesPage() {
                 Track your <span className="text-brand-primary">progress</span>
               </h2>
               <p className="text-body text-white/70 mb-8">
-                We'll keep track of your progress together! With 140 tricks to work on, you can log every session and see how much you've improved over time. It's really motivating to look back and see how far you've come.
+                We'll keep track of your progress together! With 140 tricks to work on, you can mark what you're working on and what you've landed, and see how much you've improved over time. It's really motivating to look back and see how far you've come.
               </p>
               <p className="text-body-sm text-white/50">
-                Easy session logging • Progress tracking • Celebrate your wins
+                Your trick list • Progress tracking • Celebrate your wins
               </p>
             </div>
           </div>
@@ -88,14 +88,15 @@ export default function FeaturesPage() {
         <div className="section-container">
           <div className="grid md:grid-cols-2 gap-20 items-center">
             <div>
+              <p className="text-brand-primary uppercase tracking-widest text-sm mb-4">Coming soon</p>
               <h2 className="text-display font-heading text-white mb-8">
                 Challenge <span className="text-brand-primary">your friends</span>
               </h2>
               <p className="text-body text-white/70 mb-8">
-                Play games of SKATE with your friends, share your progress, and cheer each other on! You can challenge your local crew or connect with skaters from around the world. It's all about having fun and supporting each other.
+                Games of SKATE with your friends are on the way. Today you can already share a clip with your crew and cheer each other on.
               </p>
               <p className="text-body-sm text-white/50">
-                Games of SKATE • Share progress • Support your friends
+                Games of SKATE (coming soon) • Share clips with your crew
               </p>
             </div>
 
@@ -128,14 +129,14 @@ export default function FeaturesPage() {
             </div>
 
             <div className="border-l-2 border-brand-primary pl-6">
-              <h3 className="text-h4 font-heading text-white mb-3">Progress Reports</h3>
+              <h3 className="text-h4 font-heading text-white mb-3">Progress Reports <span className="text-brand-primary text-sm uppercase tracking-widest">Coming soon</span></h3>
               <p className="text-body-sm text-white/60">
-                Share your progress with parents, sponsors, or just keep track of your own growth journey.
+                Share your progress with parents and sponsors.
               </p>
             </div>
 
             <div className="border-l-2 border-brand-primary pl-6">
-              <h3 className="text-h4 font-heading text-white mb-3">Daily Motivation</h3>
+              <h3 className="text-h4 font-heading text-white mb-3">Daily Motivation <span className="text-brand-primary text-sm uppercase tracking-widest">Coming soon</span></h3>
               <p className="text-body-sm text-white/60">
                 Fun challenges and goals to keep you excited about skating every day.
               </p>
@@ -151,14 +152,14 @@ export default function FeaturesPage() {
             <div className="border-l-2 border-brand-primary pl-6">
               <h3 className="text-h4 font-heading text-white mb-3">Learning Path</h3>
               <p className="text-body-sm text-white/60">
-                Visual guides to show you what tricks to work on next based on what you already know.
+                Each trick shows the tricks to learn first, so you know what to work on next.
               </p>
             </div>
 
             <div className="border-l-2 border-brand-primary pl-6">
               <h3 className="text-h4 font-heading text-white mb-3">Works Anywhere</h3>
               <p className="text-body-sm text-white/60">
-                Log your sessions at the park and sync everything when you get home.
+                No signal at the park? Your clip waits and sends when you're back online.
               </p>
             </div>
           </div>
