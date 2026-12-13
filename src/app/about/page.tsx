@@ -22,7 +22,7 @@ export default function AboutPage() {
                 World Class <span className="text-brand-primary">Skate Mentor</span>
               </h1>
               <p className="text-body-lg text-white/80 mb-8 max-w-xl">
-                Hey, I'm Willy Santos. I coach exclusively with Commission Skateboard France and have worked with X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
+                Hey, I'm Willy Santos. I coach with Commission Skateboard France and athletes from around the world, including X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
               </p>
             </div>
 
@@ -150,7 +150,7 @@ export default function AboutPage() {
               { name: "Skate Warz", text: "Curb battles. We were skating curbs anyway, so we turned it into a game of SKATE. We're in season five now.", href: "https://www.instagram.com/skate_warz/" },
               { name: "Couch Curbs", text: "The best-selling pillow for skateboarders.", href: "https://www.instagram.com/couchcurbs/" },
               { name: "Kain Tayo Day", text: "A celebration of the Filipino spirit. There's a Skate Warz game of SKATE, and we collect Balikbayan boxes to help build skateparks for kids in the Philippines.", href: "https://www.instagram.com/kaintayoday/" },
-              { name: "Team France", text: "I coach under the flag of Team France, exclusively with Commission Skateboard France.", href: "https://www.instagram.com/commission_skateboard_france/" },
+              { name: "Team France", text: "I coach under the flag of Team France, with Commission Skateboard France.", href: "https://www.instagram.com/commission_skateboard_france/" },
             ].map((brand) => (
               <a
                 key={brand.name}
