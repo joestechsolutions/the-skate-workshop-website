@@ -44,7 +44,7 @@ export default function TermsPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Beta status</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  The app is currently in beta, distributed through TestFlight and direct Android installs, not the public app stores. Beta software can have bugs, can lose data, and can change without notice. Use it accordingly, and tell us when something breaks — that's what the beta is for.
+                  Beta software can have bugs, can lose data, and can change without notice. Use it accordingly, and tell us when something breaks — that's what the beta is for.
                 </p>
               </div>
 

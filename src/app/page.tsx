@@ -2,6 +2,13 @@ import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
 import Image from 'next/image'
 
+// Three screens from the app on an iPhone (the App Store page's own pictures, without their frame), with that page's captions.
+const APP_SCREENS = [
+  { src: '/images/app/skater-home.webp', caption: 'Send a clip. Get coached.', alt: "The app's home screen for a skater: Film your first clip" },
+  { src: '/images/app/coach-markup.webp', caption: 'Draw on it. Slow it down. Talk over it.', alt: 'A coach drawing a circle and arrows on a skater\'s clip in the app' },
+  { src: '/images/app/tricks.webp', caption: 'Track every trick you land', alt: "The app's trick list: 137 tricks, landed and working on" },
+]
+
 export default function HomePage() {
   return (
     <div>
@@ -35,6 +42,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* INSIDE THE APP - real screens from the app on an iPhone; captions are the App Store page's own */}
+      <section className="section-spacing-lg border-b border-white/10">
+        <div className="section-container">
+          <p className="text-white/60 uppercase tracking-widest text-sm mb-8">Inside the app</p>
+          <h2 className="text-h2 font-heading text-white mb-12 md:mb-20">
+            Real screens, <span className="text-brand-primary">from the app</span>
+          </h2>
+
+          <div className="grid grid-cols-3 gap-3 md:gap-12 max-w-4xl mx-auto">
+            {APP_SCREENS.map((shot) => (
+              <figure key={shot.src}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={600}
+                  height={1216}
+                  sizes="(min-width: 768px) 280px, 33vw"
+                  className="w-full h-auto"
+                />
+                <figcaption className="text-white/70 text-sm md:text-body-sm mt-3 md:mt-5">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHAT YOU GET - Clean 3-Column Grid */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
@@ -61,9 +94,10 @@ export default function HomePage() {
 
             {/* Battle Friends */}
             <div className="border-l-2 border-brand-primary pl-8">
+              <p className="text-brand-primary uppercase tracking-widest text-sm mb-2">Coming soon</p>
               <h3 className="text-h4 font-heading text-white mb-4">Have Fun with Friends</h3>
               <p className="text-body-sm text-white/60">
-                Play games of SKATE with your crew, share your progress, and celebrate each other's wins. Skating is more fun together!
+                Games of SKATE with your friends are on the way. Today you can already share a clip with your crew and cheer each other on.
               </p>
             </div>
           </div>
@@ -81,7 +115,7 @@ export default function HomePage() {
                 30+ years of experience <span className="text-brand-primary">helping skaters grow</span>
               </h2>
               <p className="text-body-lg text-white/70 max-w-2xl mb-8">
-                I'm Willy Santos, and I've been incredibly fortunate to work with some amazing skaters over the past 30+ years, including Olympic athletes. But honestly, what I love most is helping everyday skaters discover the joy of progression.
+                I'm Willy Santos, and I've been incredibly fortunate to work with some amazing skaters over the past 30+ years. But honestly, what I love most is helping everyday skaters discover the joy of progression.
               </p>
               <Link href="/about" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light text-lg font-heading tracking-wide">
                 Get to know me better →
@@ -111,7 +145,7 @@ export default function HomePage() {
           </h2>
 
           <Link href="/download" className="btn-primary text-lg px-16 py-6 inline-block">
-            Join the Community
+            Get the app
           </Link>
         </div>
       </section>

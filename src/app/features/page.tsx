@@ -41,14 +41,16 @@ export default function FeaturesPage() {
               </p>
             </div>
 
-            <div className="relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group bg-surface">
+            {/* The app's own drawing screen, from an iPhone */}
+            <div className="flex justify-center">
               <Image
-                src="/screen/app-annotation-screen.png"
-                alt="The Skate Workshop App - Video Annotation Screen"
-                fill
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                src="/images/app/coach-markup.webp"
+                alt="A coach drawing a circle and arrows on a skater's clip in the app, with Send at the top"
+                width={600}
+                height={1216}
+                sizes="(min-width: 768px) 300px, 70vw"
+                className="w-[70%] max-w-[300px] h-auto"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
             </div>
           </div>
         </div>
@@ -58,14 +60,16 @@ export default function FeaturesPage() {
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
           <div className="grid md:grid-cols-2 gap-20 items-center">
-            <div className="order-2 md:order-1 relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group bg-surface">
+            {/* The app's own trick list, from an iPhone */}
+            <div className="order-2 md:order-1 flex justify-center">
               <Image
-                src="/screen/progress-screen.png"
-                alt="The Skate Workshop App - Progress Tracking Screen"
-                fill
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                src="/images/app/tricks.webp"
+                alt="The app's trick list: 137 tricks, with landed and working on counts"
+                width={600}
+                height={1216}
+                sizes="(min-width: 768px) 300px, 70vw"
+                className="w-[70%] max-w-[300px] h-auto"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
             </div>
 
             <div className="order-1 md:order-2">
@@ -86,7 +90,7 @@ export default function FeaturesPage() {
       {/* Feature 3: BATTLE MODE */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
-          <div className="grid md:grid-cols-2 gap-20 items-center">
+          <div className="max-w-3xl">
             <div>
               <p className="text-brand-primary uppercase tracking-widest text-sm mb-4">Coming soon</p>
               <h2 className="text-display font-heading text-white mb-8">
@@ -100,15 +104,7 @@ export default function FeaturesPage() {
               </p>
             </div>
 
-            <div className="relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group bg-surface">
-              <Image
-                src="/screen/challenge.png"
-                alt="The Skate Workshop App - Challenge Friends Screen"
-                fill
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-            </div>
+            {/* No picture until the game exists */}
           </div>
         </div>
       </section>
@@ -176,7 +172,7 @@ export default function FeaturesPage() {
           </h2>
 
           <Link href="/download" className="btn-primary text-lg px-16 py-6 inline-block">
-            Join our community
+            Get the app
           </Link>
         </div>
       </section>

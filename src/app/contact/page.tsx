@@ -472,7 +472,7 @@ export default function ContactPage() {
               <div className="bg-surface/50 border border-line rounded-xl p-6">
                 <h3 className="font-bold text-white mb-2">Do you offer phone support?</h3>
                 <p className="text-ink-muted">
-                  Currently, we provide support via email and in-app chat. Elite tier members receive priority support with 24-hour response times.
+                  Currently, we provide support via email and in-app chat.
                 </p>
               </div>
 

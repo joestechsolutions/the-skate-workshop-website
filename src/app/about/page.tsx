@@ -4,8 +4,8 @@ import Image from 'next/image'
 import TwemojiWrapper from '@/components/Twemoji'
 
 export const metadata: Metadata = {
-  title: 'About Willy Santos | Olympic Coach',
-  description: 'Meet Willy Santos. 30+ years. Commission Skateboard France. Coached Olympians.',
+  title: 'About Willy Santos',
+  description: 'Meet Willy Santos. 30+ years. Commission Skateboard France.',
 }
 
 export default function AboutPage() {
@@ -22,7 +22,7 @@ export default function AboutPage() {
                 World Class <span className="text-brand-primary">Skate Mentor</span>
               </h1>
               <p className="text-body-lg text-white/80 mb-8 max-w-xl">
-                Hey, I'm Willy Santos. I've been coaching for over 30 years, working with Commission Skateboard France, X-Games medalists, and Olympic competitors. I love helping skaters at every level find their flow and push their limits. Let's work together.
+                Hey, I'm Willy Santos. I've been coaching for over 30 years, working with Commission Skateboard France and X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
               </p>
             </div>
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
           </div>
 
           <p className="text-body-sm text-white/50 text-center mt-16 max-w-2xl mx-auto">
-            I've been incredibly fortunate to work with Olympic athletes, X-Games medalists, and the Commission Skateboard France team. Each one has taught me something new about dedication and passion for skating.
+            I've been incredibly fortunate to work with X-Games medalists and the Commission Skateboard France team. Each one has taught me something new about dedication and passion for skating.
           </p>
         </div>
       </section>
@@ -166,7 +166,7 @@ export default function AboutPage() {
           </h2>
 
           <Link href="/download" className="btn-primary text-lg px-16 py-6 inline-block">
-            Join our community
+            Get the app
           </Link>
         </div>
       </section>

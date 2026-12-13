@@ -1,13 +1,11 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import StoreButtons from '@/components/StoreButtons'
 
-// Pre-launch stub. The real pricing page is preserved at
-// ./page.launch.tsx.hold — restore it (git mv back) at public launch,
-// after Joe signs off the final tiers. Do not surface pricing before then.
+// The app is free to download (App Store since 2026-12-12). No coaching prices are shown until the owner sets them
+// (website refresh plan, choice 4, A). The old draft pricing page is kept at ./page.launch.tsx.hold and is not served.
 export const metadata: Metadata = {
   title: 'Pricing | The Skate Workshop',
-  description:
-    'The Skate Workshop is in private beta. Pricing will be announced at launch — join the waitlist to be first to know.',
+  description: 'The Skate Workshop app is free to download on the App Store.',
   robots: { index: false, follow: false },
 }
 
@@ -17,18 +15,16 @@ export default function PricingPage() {
       <div className="section-container w-full">
         <div className="max-w-3xl mx-auto py-20 text-center">
           <p className="text-white/60 uppercase tracking-widest text-sm mb-8">
-            PRIVATE BETA
+            PRICING
           </p>
           <h1 className="text-display-xl font-heading text-white mb-12">
-            PRICING AT <span className="text-brand-primary">LAUNCH</span>
+            FREE TO <span className="text-brand-primary">DOWNLOAD</span>
           </h1>
           <p className="text-body text-white/70 mb-16 max-w-xl mx-auto">
-            We&apos;re training with Willy and his athletes right now. Plans and
-            pricing will be announced when the app launches publicly.
+            The app is free on the App Store. After you sign up, tap Ask to join. A coach says yes before you see
+            anything from the crew.
           </p>
-          <Link href="/download" className="btn-primary text-lg px-16 py-6 inline-block">
-            Join the Waitlist
-          </Link>
+          <StoreButtons center />
         </div>
       </div>
     </div>
