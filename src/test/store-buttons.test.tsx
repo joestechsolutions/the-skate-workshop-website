@@ -4,9 +4,11 @@ import StoreButtons from '../components/StoreButtons'
 import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/stores'
 
 describe('StoreButtons', () => {
-  it('links the App Store button to the public App Store page', () => {
+  it('shows the official App Store badge, linked to the public App Store page', () => {
     render(<StoreButtons />)
-    const link = screen.getByText('App Store').closest('a')
+    const badge = screen.getByAltText('Download on the App Store')
+    expect(badge.getAttribute('src')).toBe('/badges/app-store.svg')
+    const link = badge.closest('a')
     expect(link?.getAttribute('href')).toBe('https://apps.apple.com/us/app/the-skate-workshop/id6755618537')
     expect(link?.getAttribute('href')).toBe(APP_STORE_URL)
     expect(link?.getAttribute('rel')).toContain('noopener')
@@ -17,17 +19,19 @@ describe('StoreButtons', () => {
     expect(PLAY_STORE_URL).toBeNull()
   })
 
-  it('shows Google Play as a greyed "coming soon" that is not a link while there is no Play address', () => {
+  it('shows the Google Play badge as "coming soon", not a link, while there is no Play address', () => {
     const { container } = render(<StoreButtons playStoreUrl={null} />)
-    expect(screen.getByText('Coming soon to')).toBeTruthy()
-    expect(screen.getByText('Google Play').closest('a')).toBeNull()
+    expect(screen.getByText('Coming soon')).toBeTruthy()
+    const badge = screen.getByAltText('Get it on Google Play')
+    expect(badge.getAttribute('src')).toBe('/badges/google-play.png')
+    expect(badge.closest('a')).toBeNull()
     expect(container.querySelectorAll('a')).toHaveLength(1)
   })
 
-  it('turns Google Play into a link once the address is set', () => {
+  it('links the Google Play badge once the address is set', () => {
     const url = 'https://play.google.com/store/apps/details?id=com.theskateworkshop.v3'
     render(<StoreButtons playStoreUrl={url} />)
-    expect(screen.getByText('Google Play').closest('a')?.getAttribute('href')).toBe(url)
-    expect(screen.queryByText('Coming soon to')).toBeNull()
+    expect(screen.getByAltText('Get it on Google Play').closest('a')?.getAttribute('href')).toBe(url)
+    expect(screen.queryByText('Coming soon')).toBeNull()
   })
 })
