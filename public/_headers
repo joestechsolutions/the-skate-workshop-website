@@ -1,0 +1,11 @@
+# Cloudflare Workers Static Assets headers (security audit 2026-12-12, item 4).
+# /_next/static and the files in public/ are served by the assets binding before Next runs,
+# so next.config.js headers() never reach them. Keep these equal to the fixed headers there;
+# src/test/security-headers.test.ts fails when they drift. The CSP stays in next.config.js
+# (it only matters on pages).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

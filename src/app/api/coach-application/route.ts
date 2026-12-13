@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/lib/waitlist-store";
 import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
+import { BadJsonError, BodyTooLargeError, FIELD_LIMITS as MAX, readJsonBody } from "@/lib/form-limits";
 
 // Coach applications land in Supabase (public.coach_applications in The Skate
 // Workshop's own project). This used to email via nodemailer/SMTP over raw TCP,
@@ -11,13 +12,14 @@ import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
 
 // Validation schema for coach application
 const coachApplicationSchema = z.object({
-  fullName: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Phone number must be at least 10 digits"),
-  yearsExperience: z.string().min(1, "Years of experience is required"),
+  fullName: z.string().min(2, "Name must be at least 2 characters").max(MAX.name),
+  email: z.string().max(MAX.email).email("Invalid email address"),
+  phone: z.string().min(10, "Phone number must be at least 10 digits").max(MAX.phone),
+  yearsExperience: z.string().min(1, "Years of experience is required").max(MAX.yearsExperience),
   message: z
     .string()
-    .min(10, "Please tell us why you want to join (at least 10 characters)"),
+    .min(10, "Please tell us why you want to join (at least 10 characters)")
+    .max(MAX.message),
 });
 
 const received = () =>
@@ -31,7 +33,8 @@ const received = () =>
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // Size cap first (src/lib/form-limits.ts): an oversize body is refused unread.
+    const body = await readJsonBody(request);
 
     // Invisible bot check (src/lib/bot-check.ts). A caught bot gets the normal
     // success response, and nothing is stored.
@@ -58,6 +61,12 @@ export async function POST(request: NextRequest) {
 
     return received();
   } catch (error) {
+    if (error instanceof BodyTooLargeError) {
+      return NextResponse.json({ message: "Request too large" }, { status: 413 });
+    }
+    if (error instanceof BadJsonError) {
+      return NextResponse.json({ message: "Invalid data provided" }, { status: 400 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { message: "Invalid data provided", errors: error.issues },

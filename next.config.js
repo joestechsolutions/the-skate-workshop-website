@@ -1,6 +1,41 @@
+// Security headers on every page and API response (security audit 2026-12-12, item 4).
+// Tested in src/test/security-headers.test.ts.
+//
+// The content security policy is REPORT-ONLY: browsers log what it would block, and block
+// nothing. Next.js writes inline <script> tags into every page, so script-src needs
+// 'unsafe-inline' (nonces would make every page dynamic). The sources below are what the
+// code and the live pages load as of 2026-12-12: same-origin scripts, styles, fonts
+// (next/font self-hosts) and images, plus data:/blob: images and Twemoji's CDN for the
+// about page's emoji. Watch the browser console on each page before switching the key
+// to Content-Security-Policy.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://cdn.jsdelivr.net",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ')
+
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+  { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
+]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }]
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },

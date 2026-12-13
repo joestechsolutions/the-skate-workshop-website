@@ -9,14 +9,15 @@ import { Check, Loader2, Mail, User, FileText, MessageSquare, Tag, Briefcase, Wr
 import confetti from 'canvas-confetti'
 import { CONFETTI_COLORS } from '@/lib/brand'
 import { BotCheckField, useBotCheck } from '@/components/BotCheckField'
+import { FIELD_LIMITS as MAX } from '@/lib/form-limits'
 
 // Validation schema
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
+  name: z.string().min(2, 'Name must be at least 2 characters').max(MAX.name, 'Name must be at most 100 characters'),
+  email: z.string().max(MAX.email, 'Email must be at most 254 characters').email('Please enter a valid email address'),
   inquiryType: z.enum(['general', 'coaching', 'team', 'support', 'press', 'partnership']),
-  subject: z.string().min(3, 'Subject must be at least 3 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  subject: z.string().min(3, 'Subject must be at least 3 characters').max(MAX.subject, 'Subject must be at most 200 characters'),
+  message: z.string().min(10, 'Message must be at least 10 characters').max(MAX.message, 'Message must be at most 5000 characters'),
 })
 
 type ContactFormData = z.infer<typeof contactSchema>

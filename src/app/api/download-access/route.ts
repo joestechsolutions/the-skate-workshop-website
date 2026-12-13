@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { accessFor } from '@/lib/download-access'
 import { tooManyTries, type Counters } from '@/lib/attempt-limit'
+import { BodyTooLargeError, readJsonBody } from '@/lib/form-limits'
 
 // Checks the download page's pass code on the server and, only when it is right, answers with the install links.
 // Tries are counted first (src/lib/attempt-limit.ts): too many, from one visitor or from everybody together, and the
@@ -27,9 +28,12 @@ export async function POST(request: NextRequest) {
 
   let code: unknown = null
   try {
-    const body = (await request.json()) as { code?: unknown }
+    const body = (await readJsonBody(request)) as { code?: unknown } | null
     code = body?.code
-  } catch {
+  } catch (error) {
+    if (error instanceof BodyTooLargeError) {
+      return NextResponse.json({ ok: false }, { status: 413, headers })
+    }
     code = null
   }
 

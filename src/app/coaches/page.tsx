@@ -9,14 +9,15 @@ import { Check, Loader2, Mail, Phone, User, Calendar, MessageSquare } from 'luci
 import confetti from 'canvas-confetti'
 import { CONFETTI_COLORS } from '@/lib/brand'
 import { BotCheckField, useBotCheck } from '@/components/BotCheckField'
+import { FIELD_LIMITS as MAX } from '@/lib/form-limits'
 
 // Validation schema
 const coachApplicationSchema = z.object({
-  fullName: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-  yearsExperience: z.string().min(1, 'Please enter your years of experience'),
-  message: z.string().min(10, 'Please tell us why you want to join (at least 10 characters)'),
+  fullName: z.string().min(2, 'Name must be at least 2 characters').max(MAX.name, 'Name must be at most 100 characters'),
+  email: z.string().max(MAX.email, 'Email must be at most 254 characters').email('Please enter a valid email address'),
+  phone: z.string().min(10, 'Phone number must be at least 10 digits').max(MAX.phone, 'Phone number must be at most 30 characters'),
+  yearsExperience: z.string().min(1, 'Please enter your years of experience').max(MAX.yearsExperience, 'Please enter a number of years'),
+  message: z.string().min(10, 'Please tell us why you want to join (at least 10 characters)').max(MAX.message, 'Message must be at most 5000 characters'),
 })
 
 type CoachApplicationFormData = z.infer<typeof coachApplicationSchema>

@@ -9,11 +9,12 @@ import { Check, Loader2, Mail, Lock } from 'lucide-react'
 import confetti from 'canvas-confetti'
 import { CONFETTI_COLORS } from '@/lib/brand'
 import { BotCheckField, useBotCheck } from '@/components/BotCheckField'
+import { FIELD_LIMITS as MAX } from '@/lib/form-limits'
 
 // Validation schema
 const waitlistSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
-  name: z.string().optional(),
+  email: z.string().max(MAX.email, 'Email must be at most 254 characters').email('Please enter a valid email address'),
+  name: z.string().max(MAX.name, 'Name must be at most 100 characters').optional(),
 })
 
 type WaitlistFormData = z.infer<typeof waitlistSchema>
