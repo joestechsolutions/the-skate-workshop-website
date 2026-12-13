@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isEmailInWaitlist, addToWaitlist } from "@/lib/waitlist-store";
 import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
+import { BadJsonError, BodyTooLargeError, FIELD_LIMITS as MAX, readJsonBody } from "@/lib/form-limits";
 
 // Waitlist signups land in Supabase (public.waitlist in The Skate Workshop's own
 // project). This used to write a JSON file under process.cwd() (which silently
@@ -13,8 +14,8 @@ import { dropReason, flagLabel, reviewFlags } from "@/lib/bot-check";
 
 // Validation schema
 const waitlistSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  name: z.string().optional(),
+  email: z.string().max(MAX.email).email("Invalid email address"),
+  name: z.string().max(MAX.name).optional(),
 });
 
 const joined = (email: string) =>
@@ -29,7 +30,8 @@ const joined = (email: string) =>
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // Size cap first (src/lib/form-limits.ts): an oversize body is refused unread.
+    const body = await readJsonBody(request);
 
     // Invisible bot check (src/lib/bot-check.ts). A caught bot gets the normal
     // success response, and nothing is looked up or stored.
@@ -59,6 +61,12 @@ export async function POST(request: NextRequest) {
 
     return joined(email);
   } catch (error) {
+    if (error instanceof BodyTooLargeError) {
+      return NextResponse.json({ message: "Request too large" }, { status: 413 });
+    }
+    if (error instanceof BadJsonError) {
+      return NextResponse.json({ message: "Invalid data provided" }, { status: 400 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { message: "Invalid data provided", errors: error.issues },
