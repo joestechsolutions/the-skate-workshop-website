@@ -31,8 +31,8 @@ export default function HomePage() {
             </div>
             <div className="relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group">
               <Image
-                src="/images/action/IMG_0432.jpeg"
-                alt="Elite Skate Coaching"
+                src="/images/action/IMG_0438.jpeg"
+                alt="Willy coaching a skater at a rail"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
