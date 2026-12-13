@@ -9,25 +9,30 @@ interface StoreButtonsProps {
   playStoreUrl?: string | null
 }
 
-// The App Store button and the Google Play button (greyed "coming soon" until PLAY_STORE_URL is set).
+// The official store badges, unaltered (Apple: developer.apple.com badge artwork; Google: play.google.com badges,
+// trimmed of its transparent margin). Both are drawn at the same height, as the stores' guidelines ask.
+// Google Play stays "coming soon" (badge shown, not a link) until PLAY_STORE_URL is set.
 export default function StoreButtons({ center = false, size = 'lg', playStoreUrl = PLAY_STORE_URL }: StoreButtonsProps) {
-  const box =
-    size === 'lg'
-      ? 'flex-1 sm:flex-none min-w-[9rem] sm:min-w-[11rem] px-4 sm:px-5 py-2.5 rounded-xl'
-      : 'min-w-[9.5rem] px-4 py-2 rounded-lg'
-  const big = size === 'lg' ? 'text-xl' : 'text-base'
-  const small = size === 'lg' ? 'text-xs' : 'text-[11px]'
+  const h = size === 'lg' ? 'h-12 sm:h-14' : 'h-10'
+
+  const apple = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/badges/app-store.svg" alt="Download on the App Store" className={`${h} w-auto`} />
+  )
+  const play = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/badges/google-play.png" alt="Get it on Google Play" className={`${h} w-auto`} />
+  )
 
   return (
-    <div className={`flex flex-wrap gap-3 ${center ? 'justify-center' : ''}`}>
+    <div className={`flex flex-wrap items-start gap-3 ${center ? 'justify-center' : ''}`}>
       <a
         href={APP_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${box} inline-flex flex-col justify-center bg-black text-white border border-white/80 hover:border-white hover:bg-white/5 transition-colors leading-tight`}
+        className="inline-block rounded-lg hover:opacity-90 transition-opacity"
       >
-        <span className={small}>Download on the</span>
-        <span className={`${big} font-semibold`}>App Store</span>
+        {apple}
       </a>
 
       {playStoreUrl ? (
@@ -35,18 +40,14 @@ export default function StoreButtons({ center = false, size = 'lg', playStoreUrl
           href={playStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${box} inline-flex flex-col justify-center bg-black text-white border border-white/80 hover:border-white hover:bg-white/5 transition-colors leading-tight`}
+          className="inline-block rounded-lg hover:opacity-90 transition-opacity"
         >
-          <span className={small}>Get it on</span>
-          <span className={`${big} font-semibold`}>Google Play</span>
+          {play}
         </a>
       ) : (
-        <span
-          aria-disabled="true"
-          className={`${box} inline-flex flex-col justify-center text-white/45 border border-white/20 leading-tight cursor-default select-none`}
-        >
-          <span className={small}>Coming soon to</span>
-          <span className={`${big} font-semibold`}>Google Play</span>
+        <span aria-disabled="true" className="inline-flex flex-col items-center cursor-default select-none">
+          {play}
+          <span className="mt-1 text-[11px] uppercase tracking-widest text-white/50">Coming soon</span>
         </span>
       )}
     </div>
