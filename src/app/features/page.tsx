@@ -1,3 +1,4 @@
+import { CAPACITY_LINE } from '@/lib/capacity'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -39,6 +40,7 @@ export default function FeaturesPage() {
               <p className="text-body-sm text-white/50">
                 Slow motion playback • Drawing tools • Personal voice notes
               </p>
+              <p className="text-body-sm text-white/40 mt-6" data-testid="capacity-line">{CAPACITY_LINE}</p>
             </div>
 
             {/* The app's own drawing screen, from an iPhone */}
