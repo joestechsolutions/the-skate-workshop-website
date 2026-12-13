@@ -1,3 +1,4 @@
+import { CAPACITY_LINE } from '@/lib/capacity'
 import { Metadata } from 'next'
 import StoreButtons from '@/components/StoreButtons'
 
@@ -31,6 +32,7 @@ export default function DownloadPage() {
           <p className="text-body text-white/70 mt-12 max-w-xl mx-auto">
             After you sign up, tap Ask to join. A coach says yes before you see anything from the crew.
           </p>
+          <p className="text-body-sm text-white/50 mt-4 max-w-xl mx-auto" data-testid="capacity-line">{CAPACITY_LINE}</p>
         </div>
       </div>
     </div>

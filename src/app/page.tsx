@@ -1,3 +1,4 @@
+import { CAPACITY_LINE } from '@/lib/capacity'
 import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
 import Image from 'next/image'
@@ -82,6 +83,7 @@ export default function HomePage() {
               <p className="text-body-sm text-white/60">
                 Send me your clips and I'll give you helpful feedback to improve your technique. Real coaching, not just social media likes.
               </p>
+              <p className="text-body-sm text-white/40 mt-3" data-testid="capacity-line">{CAPACITY_LINE}</p>
             </div>
 
             {/* Track Progress */}
