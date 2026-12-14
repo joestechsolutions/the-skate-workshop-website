@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 
 // Written from what the app and this website actually do. The language shared
-// with the app (what we collect, children) is kept in step with the app's
-// app/legal.tsx; the website's own collection (forms, analytics) is verified
+// with the app (what we collect, the weekly email to a parent, children) is kept in
+// step with the app's src/legal-documents/index.ts; the website's own collection (forms, analytics) is verified
 // against its own src/app/api/* routes and src/app/layout.tsx.
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Privacy Policy</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: November 28, 2026
+              Last Updated: December 13, 2026
             </p>
           </div>
         </div>
@@ -57,6 +57,11 @@ export default function PrivacyPage() {
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Photos</h3>
                 <p className="text-ink-muted leading-relaxed">
                   You can set a profile photo, and the in-app feedback tool can attach a screenshot from your photo library if you choose to include one when reporting a problem.
+                </p>
+
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">Weekly email to a parent</h3>
+                <p className="text-ink-muted leading-relaxed">
+                  This is optional and off unless a skater turns it on by adding a parent or guardian&apos;s email in Settings. That address then gets one email a week, on Sunday evening (Los Angeles time), and only in weeks when something happened in the skater&apos;s coaching. It gives the skater&apos;s first name and the coach&apos;s name, and lists: the clips the skater sent, the clips the coach added and the clips the skater shared with their crew (each by its trick and day, never the video); the coach&apos;s typed notes in full; a line for each voice note (its length, never the recording) and each markup the coach made; sessions booked; tricks landed; whether the contest playbook was updated; and how many messages the skater sent, never their words. It has no videos, no photos and no links into the app. To stop it, the parent taps &ldquo;stop these emails&rdquo; at the bottom of any of these emails and confirms, or uses their mail app&apos;s unsubscribe button; the skater can also remove the address in Settings at any time. The email is sent through Resend.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Push notifications</h3>
@@ -104,6 +109,7 @@ export default function PrivacyPage() {
                   <li>Supabase — database, file storage, and authentication</li>
                   <li>Sentry — crash reports and performance diagnostics</li>
                   <li>Expo / EAS — app builds, over-the-air updates, and delivering push notifications through Apple and Google's own push services</li>
+                  <li>Resend — sends the optional weekly email to a parent or guardian, so it receives that address and the email</li>
                   <li>GitHub and Slack — in-app bug reports become a private GitHub issue and a Slack notification, visible to us only</li>
                   <li>Vercel — hosting and analytics for this website</li>
                   <li>Hostinger — sends the email for this website's forms</li>

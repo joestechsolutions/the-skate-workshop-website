@@ -36,5 +36,9 @@ for api in contact waitlist coach-application; do
   check 400 "POST /api/$api (empty body rejected)" -X POST -H 'content-type: application/json' -d '{}' "$BASE/api/$api"
 done
 
+# The parents' weekly email stop page: a GET and a POST with no token are refused before the function is called.
+check 400 "GET /recap/stop (no token)" "$BASE/recap/stop"
+check 400 "POST /recap/stop (no token)" -X POST "$BASE/recap/stop"
+
 if (( FAILS > 0 )); then echo "smoke: $FAILS check(s) failed on $BASE" >&2; exit 1; fi
 echo "smoke: all checks passed on $BASE"
