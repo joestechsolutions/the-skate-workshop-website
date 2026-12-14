@@ -30,11 +30,19 @@ export function getSupabaseAdmin(): SupabaseClient {
   return client;
 }
 
+// ilike treats % and _ as wildcards and a backslash as the escape, so "a_b@x.com" would also
+// match "axb@x.com". Escaping them makes the lookup an exact, case-insensitive match (older
+// rows may not be lower-cased, so a plain eq could miss them). PostgREST also reads * as %;
+// the route's zod email check refuses * (and %) before this runs. Security audit 2026-12-12.
+export function exactLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
+
 export async function isEmailInWaitlist(email: string): Promise<boolean> {
   const { data, error } = await getSupabaseAdmin()
     .from("waitlist")
     .select("id")
-    .ilike("email", email)
+    .ilike("email", exactLikePattern(email))
     .limit(1);
 
   if (error) throw new Error(`Waitlist lookup failed: ${error.message}`);
