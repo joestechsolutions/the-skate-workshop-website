@@ -1,11 +1,11 @@
 import { Metadata } from 'next'
 import StoreButtons from '@/components/StoreButtons'
 
-// The app is free to download (App Store since 2026-12-12). No coaching prices are shown until the owner sets them
+// The app is free to download (App Store since 2026-12-12, Google Play since 2026-12-15). No coaching prices are shown until the owner sets them
 // (website refresh plan, choice 4, A). The old draft pricing page is kept at ./page.launch.tsx.hold and is not served.
 export const metadata: Metadata = {
   title: 'Pricing | The Skate Workshop',
-  description: 'The Skate Workshop app is free to download on the App Store.',
+  description: 'The Skate Workshop app is free to download on the App Store and Google Play.',
   robots: { index: false, follow: false },
 }
 
@@ -21,7 +21,7 @@ export default function PricingPage() {
             FREE TO <span className="text-brand-primary">DOWNLOAD</span>
           </h1>
           <p className="text-body text-white/70 mb-16 max-w-xl mx-auto">
-            The app is free on the App Store. After you sign up, tap Ask to join. A coach says yes before you see
+            The app is free on the App Store and Google Play. After you sign up, tap Ask to join. A coach says yes before you see
             anything from the crew.
           </p>
           <StoreButtons center />

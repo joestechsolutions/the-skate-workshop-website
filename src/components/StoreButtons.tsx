@@ -11,7 +11,7 @@ interface StoreButtonsProps {
 
 // The official store badges, unaltered (Apple: developer.apple.com badge artwork; Google: play.google.com badges,
 // trimmed of its transparent margin). Both are drawn at the same height, as the stores' guidelines ask.
-// Google Play stays "coming soon" (badge shown, not a link) until PLAY_STORE_URL is set.
+// If PLAY_STORE_URL is null, Google Play shows as "coming soon" (badge shown, not a link).
 export default function StoreButtons({ center = false, size = 'lg', playStoreUrl = PLAY_STORE_URL }: StoreButtonsProps) {
   const h = size === 'lg' ? 'h-12 sm:h-14' : 'h-10'
 
