@@ -14,9 +14,13 @@ describe('StoreButtons', () => {
     expect(link?.getAttribute('rel')).toContain('noopener')
   })
 
-  it('ships with Google Play switched off: no Play link anywhere', () => {
-    // Turning it on is one line in src/lib/stores.ts; until Google publishes it stays null.
-    expect(PLAY_STORE_URL).toBeNull()
+  it('links the official Google Play badge to the public Play page by default', () => {
+    expect(PLAY_STORE_URL).toBe('https://play.google.com/store/apps/details?id=com.theskateworkshop.v3')
+    render(<StoreButtons />)
+    const link = screen.getByAltText('Get it on Google Play').closest('a')
+    expect(link?.getAttribute('href')).toBe(PLAY_STORE_URL)
+    expect(link?.getAttribute('rel')).toContain('noopener')
+    expect(screen.queryByText('Coming soon')).toBeNull()
   })
 
   it('shows the Google Play badge as "coming soon", not a link, while there is no Play address', () => {
