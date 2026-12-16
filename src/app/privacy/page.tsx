@@ -118,7 +118,12 @@ export default function PrivacyPage() {
                   <li>GitHub and Slack — in-app bug reports become a private GitHub issue and a Slack notification, visible to us only</li>
                   <li>Vercel — hosting and analytics for this website</li>
                   <li>Hostinger — sends the email for this website's forms</li>
+                  <li>Google Cloud Translation — translates a message when its reader asks (see Translation below)</li>
                 </ul>
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">Translation</h3>
+                <p className="text-ink-muted leading-relaxed mb-4">
+                  When you tap See translation, or turn on Translate this chat, the words of those messages are sent to Google Cloud Translation and come back in your app&apos;s language. Google uses them only to translate them and does not keep them or learn from them. We keep the translation with the message, so it is not sent again, and delete it when the message is deleted. Nothing is sent unless the reader asks. When someone turns on translation in a chat, everyone in it is told.
+                </p>
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Legal requirements</h3>
                 <p className="text-ink-muted leading-relaxed">
                   We may disclose information if required by law or a valid request from a public authority.
