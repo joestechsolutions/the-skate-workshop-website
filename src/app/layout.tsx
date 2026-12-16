@@ -14,7 +14,7 @@ const splineSans = Spline_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://theskateworkshop.app'),
   title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-  description: 'Train with Willy Santos, coach with Commission Skateboard France and athletes around the world. Mobile skateboarding coaching app featuring video analysis, session booking, and a 137-trick library.',
+  description: 'Backed by Willy Santos, coach with Commission Skateboard France and athletes around the world. Mobile skateboarding coaching app featuring video analysis, session booking, and a 137-trick library.',
   keywords: 'skateboarding app, mobile skate training, skateboarding coaching, elite skate training, Willy Santos, professional skateboarding, skate lessons',
   authors: [{ name: 'The Skate Workshop App' }],
   icons: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-    description: 'Train with Willy Santos. Mobile skateboarding coaching app with video analysis, progress tracking, and expert guidance.',
+    description: 'Backed by Willy Santos. Mobile skateboarding coaching app with video feedback from your coach and progress tracking.',
     url: 'https://theskateworkshop.app',
     siteName: 'The Skate Workshop App',
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
-    description: 'Train with Willy Santos. Mobile app for skaters.',
+    description: 'Backed by Willy Santos. Mobile app for skaters.',
     images: ['/og-image.png'],
   },
 }

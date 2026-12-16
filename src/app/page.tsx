@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 // Three screens from the app on an iPhone (the App Store page's own pictures, without their frame), with that page's captions.
 const APP_SCREENS = [
-  { src: '/images/app/skater-home.webp', caption: 'Send a clip. Get coached.', alt: "The app's home screen for a skater: Film your first clip" },
+  { src: '/images/app/skater-home.webp', caption: 'Send a clip to your coach.', alt: "The app's home screen for a skater: Film your first clip" },
   { src: '/images/app/coach-markup.webp', caption: 'Draw on it. Slow it down. Talk over it.', alt: 'A coach drawing a circle and arrows on a skater\'s clip in the app' },
   { src: '/images/app/tricks.webp', caption: 'Track every trick you land', alt: "The app's trick list: 137 tricks, landed and working on" },
 ]
@@ -16,7 +16,7 @@ export default function HomePage() {
       {/* Premium Hero Section */}
       <HeroSection />
 
-      {/* WHO THIS IS FOR */}
+      {/* WHO THIS IS FOR. 2026-12-15: the second sentence of the paragraph is new (honest about who gives feedback), a draft for Willy to check. */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
           <p className="text-white/60 uppercase tracking-widest text-sm mb-8">For everyone who loves skating</p>
@@ -27,7 +27,7 @@ export default function HomePage() {
                 Coaching that <span className="text-brand-primary">actually helps</span>
               </h2>
               <p className="text-body text-white/70 max-w-xl">
-                Whether you're just starting out or looking to nail that next trick, I'm here to help. We'll work together with video breakdowns, progress tracking, and personal feedback. I genuinely love helping people get better at this amazing sport.
+                Whether you're just starting out or looking to nail that next trick, the app is built to help. Your coach breaks down your clips and gives you feedback, and you track your own progress. I genuinely love helping people get better at this amazing sport.
               </p>
             </div>
             <div className="relative h-[500px] rounded-2xl overflow-hidden border border-white/10 group">
@@ -79,9 +79,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {/* Video Analysis */}
             <div className="border-l-2 border-brand-primary pl-8">
-              <h3 className="text-h4 font-heading text-white mb-4">Personal Feedback</h3>
+              <h3 className="text-h4 font-heading text-white mb-4">Feedback from Your Coach</h3>
               <p className="text-body-sm text-white/60">
-                Send me your clips and I'll give you helpful feedback to improve your technique. Real coaching, not just social media likes.
+                Send your clips to your coach and get feedback on your technique, right on the clip. Real coaching, not just social media likes.
               </p>
               <p className="text-body-sm text-white/40 mt-3" data-testid="capacity-line">{CAPACITY_LINE}</p>
             </div>
@@ -90,7 +90,7 @@ export default function HomePage() {
             <div className="border-l-2 border-brand-primary pl-8">
               <h3 className="text-h4 font-heading text-white mb-4">Track Your Growth</h3>
               <p className="text-body-sm text-white/60">
-                We'll keep track of your progress together. 137 tricks to work on, and you'll be amazed how much you improve over time.
+                Keep track of your progress. 137 tricks to work on, and you'll be amazed how much you improve over time.
               </p>
             </div>
 
