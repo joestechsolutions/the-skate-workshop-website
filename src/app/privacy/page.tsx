@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Privacy Policy</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: December 16, 2026
+              Last Updated: December 18, 2026
             </p>
           </div>
         </div>
@@ -57,6 +57,11 @@ export default function PrivacyPage() {
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Photos</h3>
                 <p className="text-ink-muted leading-relaxed">
                   You can set a profile photo, and the in-app feedback tool can attach a screenshot from your photo library if you choose to include one when reporting a problem.
+                </p>
+
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">Your profile</h3>
+                <p className="text-ink-muted leading-relaxed">
+                  A skater can answer three questions in Your profile: stance, what they skate, and the year they started. Each is picked from a list, and each is optional. A skater&apos;s coach sees the answers. While a skater asks to join a crew, the coach they asked and the app&apos;s owners see them too. Crew-mates see an answer only if the skater chooses to show it to the crew. A coach can write a profile in Settings: a few lines about them, highlights, the year they started coaching, what they coach and at which levels, the languages they speak, and links to their own pages. A skater who is choosing a coach sees it once that coach is shown in the list, and the app&apos;s owners see it too. Your profile is deleted with your account.
                 </p>
 
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">Weekly email to a parent</h3>
@@ -160,7 +165,7 @@ export default function PrivacyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Children's Privacy</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  The Skate Workshop is for people 13 and older. Sign-up asks for a birthday; if it shows someone under 13, no account is made and the app deletes the sign-in that was just started. If that deletion cannot finish (for example, with no signal), that sign-in stays until we remove it. We collect the minimum: name, email, birth year, the clips sent to the coach, and which days they open the app. We rely on what is entered: we do not check anyone&apos;s age or identity against documents. If you&apos;re a parent or guardian and believe a child under 13 has an account, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
+                  The Skate Workshop is for people 13 and older. Sign-up asks for a birthday; if it shows someone under 13, no account is made and the app deletes the sign-in that was just started. If that deletion cannot finish (for example, with no signal), that sign-in stays until we remove it. We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, and which days they open the app. We rely on what is entered: we do not check anyone&apos;s age or identity against documents. If you&apos;re a parent or guardian and believe a child under 13 has an account, email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> and we will delete it. See also our <Link href="/terms" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">Terms of Service</Link> for how this affects who's agreeing to what.
                 </p>
               </div>
 
