@@ -22,7 +22,7 @@ export default function AboutPage() {
                 World Class <span className="text-brand-primary">Skate Mentor</span>
               </h1>
               <p className="text-body-lg text-white/80 mb-8 max-w-xl">
-                Hey, I'm Willy Santos. I coach with Commission Skateboard France and athletes from around the world, including X-Games medalists. I love helping skaters at every level find their flow and push their limits. Let's work together.
+                Hey, I'm Willy Santos. I coach with Commission Skateboard France and athletes from around the world, including X-Games medalists. I love helping skaters at every level find their flow and push their limits.
               </p>
             </div>
 
@@ -93,7 +93,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* WHAT HE BELIEVES */}
+      {/* WHAT HE BELIEVES. 2026-12-15: the step-by-step and Personal Support lines are new (honest about the 137 tricks being
+          the app's, and his crew being small), drafts for Willy to check. */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
           <p className="text-white/60 uppercase tracking-widest text-sm mb-8">How I like to help</p>
@@ -115,14 +116,14 @@ export default function AboutPage() {
               <div className="border-l-2 border-brand-primary pl-6">
                 <h3 className="text-h4 font-heading text-white mb-3">Take It Step by Step</h3>
                 <p className="text-body-sm text-white/60">
-                  There's no rush! We'll work through tricks together at your pace. I've got 137 tricks we can explore, but we'll go one step at a time.
+                  There's no rush! Work through tricks at your own pace. The app has 137 tricks to explore, one step at a time.
                 </p>
               </div>
 
               <div className="border-l-2 border-brand-primary pl-6">
                 <h3 className="text-h4 font-heading text-white mb-3">Personal Support</h3>
                 <p className="text-body-sm text-white/60">
-                  Everyone learns differently, so I'll give you feedback that's tailored to your style and goals. We're in this together!
+                  Everyone learns differently, so the skaters in my crew get feedback that fits their style and goals. My crew is small, so not everyone gets a spot.
                 </p>
               </div>
             </div>
@@ -181,7 +182,7 @@ export default function AboutPage() {
       {/* BIG CTA */}
       <section className="section-spacing-lg">
         <div className="section-container text-center">
-          <p className="text-white/60 uppercase tracking-widest text-sm mb-8">Want to skate together?</p>
+          <p className="text-white/60 uppercase tracking-widest text-sm mb-8">Want to get started?</p>
 
           <h2 className="text-display font-heading text-white mb-12 max-w-5xl mx-auto">
             Ready to take your skating <span className="text-brand-primary">to the next level</span>?

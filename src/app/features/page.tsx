@@ -2,6 +2,7 @@ import { CAPACITY_LINE } from '@/lib/capacity'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import WhatToExpect from '@/components/WhatToExpect'
 
 export const metadata: Metadata = {
   title: 'Features | The Skate Workshop',
@@ -26,6 +27,9 @@ export default function FeaturesPage() {
         </div>
       </section>
 
+      {/* Who gives feedback, and the limits (Joe, 2026-12-15) */}
+      <WhatToExpect />
+
       {/* Feature 1: VIDEO ANALYSIS */}
       <section className="section-spacing-lg border-b border-white/10">
         <div className="section-container">
@@ -35,10 +39,10 @@ export default function FeaturesPage() {
                 Expert <span className="text-brand-primary">video analysis</span>
               </h2>
               <p className="text-body text-white/70 mb-8">
-                Send me your clips and I'll give you helpful, specific feedback to improve your technique. I'll slow down the part that matters, draw on your videos, and send you voice notes with tips that are just for you.
+                Send your clips to your coach and get specific feedback on your technique. Your coach can slow down the part that matters, draw on your video, and answer with a voice note.
               </p>
               <p className="text-body-sm text-white/50">
-                Slow motion playback • Drawing tools • Personal voice notes
+                Slow motion playback • Drawing tools • Voice notes from your coach
               </p>
               <p className="text-body-sm text-white/40 mt-6" data-testid="capacity-line">{CAPACITY_LINE}</p>
             </div>
@@ -79,7 +83,7 @@ export default function FeaturesPage() {
                 Track your <span className="text-brand-primary">progress</span>
               </h2>
               <p className="text-body text-white/70 mb-8">
-                We'll keep track of your progress together! With 137 tricks to work on, you can mark what you're working on and what you've landed, and see how much you've improved over time. It's really motivating to look back and see how far you've come.
+                Keep track of your progress! With 137 tricks to work on, you can mark what you're working on and what you've landed, and see how much you've improved over time. It's really motivating to look back and see how far you've come.
               </p>
               <p className="text-body-sm text-white/50">
                 Your trick list • Progress tracking • Celebrate your wins
@@ -120,9 +124,9 @@ export default function FeaturesPage() {
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             <div className="border-l-2 border-brand-primary pl-6">
-              <h3 className="text-h4 font-heading text-white mb-3">Chat with Me</h3>
+              <h3 className="text-h4 font-heading text-white mb-3">Chat with Your Coach</h3>
               <p className="text-body-sm text-white/60">
-                Message me directly whenever you have questions or need encouragement. I'm here to help!
+                Message your coach in the app when you have questions. The conversation is just between the two of you.
               </p>
             </div>
 
