@@ -26,12 +26,12 @@ describe('honest about who gives feedback', () => {
     expect(text).not.toMatch(/unlimited|guaranteed|instant/i)
   })
 
-  it('says who gives feedback, that Willy says yes or no, and that his review is not available yet, with no price', () => {
+  it('says who gives feedback, that Willy says yes or no, and that a review from him is not promised, with no price', () => {
     const all = WHAT_TO_EXPECT.map((item) => `${item.title} ${item.text}`).join(' ')
     expect(all).toMatch(/your own coach/)
     expect(all).toMatch(/a yes or a no/)
     expect(all).toMatch(/time is limited/)
-    expect(all).toMatch(/not available yet/)
+    expect(all).toMatch(/Nothing is promised yet/)
     expect(all).not.toMatch(/\$|\d+\.\d\d|olympic/i)
   })
 
