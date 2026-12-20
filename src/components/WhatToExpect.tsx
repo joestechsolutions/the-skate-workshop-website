@@ -16,8 +16,8 @@ export const WHAT_TO_EXPECT = [
     text: 'Willy coaches a small group of elite athletes, and his time is limited. Ask to join in the app and you get a yes or a no. Not everyone gets a yes.',
   },
   {
-    title: 'A review from Willy, later',
-    text: 'We plan a paid option for Willy to look at one of your clips himself. It is not available yet, and it has no price yet.',
+    title: 'Reviews from Willy, maybe later',
+    text: 'Willy may offer reviews of clips later. Nothing is promised yet.',
   },
 ] as const
 
