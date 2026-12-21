@@ -34,7 +34,7 @@ export default function PricingPage() {
 
       <section className="section-spacing-lg border-b border-white/10" data-testid="free-today">
         <div className="section-container">
-          <p className="text-white/60 uppercase tracking-widest text-sm mb-8">Free, and it stays free</p>
+          <p className="text-white/60 uppercase tracking-widest text-sm mb-8">Everything on the Free today list stays free</p>
           <h2 className="text-h2 font-heading text-white mb-12 md:mb-20">
             What you get <span className="text-brand-primary">free</span>
           </h2>
