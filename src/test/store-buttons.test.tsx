@@ -39,3 +39,40 @@ describe('StoreButtons', () => {
     expect(screen.queryByText('Coming soon')).toBeNull()
   })
 })
+
+describe('StoreButtons QR codes', () => {
+  it('puts a labelled QR code under each badge, hidden on phones', () => {
+    render(<StoreButtons />)
+    const apple = screen.getByAltText('QR code for The Skate Workshop on the App Store')
+    expect(apple.getAttribute('src')).toBe('/qr/app-store.svg')
+    expect(screen.getByText('Scan for the App Store')).toBeTruthy()
+    const play = screen.getByAltText('QR code for The Skate Workshop on Google Play')
+    expect(play.getAttribute('src')).toBe('/qr/google-play.svg')
+    expect(screen.getByText('Scan for Google Play')).toBeTruthy()
+    for (const wrap of screen.getAllByTestId('store-qr')) {
+      expect(wrap.className).toContain('hidden')
+      expect(wrap.className).toContain('min-[768px]:flex')
+    }
+  })
+
+  it('spaces the badge columns wide apart where the codes show, so one code can be scanned alone', () => {
+    render(<StoreButtons />)
+    expect(screen.getByTestId('store-buttons').className).toContain('min-[768px]:gap-x-48')
+  })
+
+  it('keeps the small footer buttons close together', () => {
+    render(<StoreButtons size="sm" />)
+    expect(screen.getByTestId('store-buttons').className).not.toContain('gap-x-48')
+  })
+
+  it('shows no QR code in the small footer buttons', () => {
+    render(<StoreButtons size="sm" />)
+    expect(screen.queryAllByTestId('store-qr')).toHaveLength(0)
+  })
+
+  it('shows no Google Play QR code while Google Play is "coming soon"', () => {
+    render(<StoreButtons playStoreUrl={null} />)
+    expect(screen.getAllByTestId('store-qr')).toHaveLength(1)
+    expect(screen.queryByAltText('QR code for The Skate Workshop on Google Play')).toBeNull()
+  })
+})
