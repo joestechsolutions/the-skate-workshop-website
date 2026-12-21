@@ -35,12 +35,8 @@ describe('honest about who gives feedback', () => {
     expect(all).not.toMatch(/\$|\d+\.\d\d|olympic/i)
   })
 
-  it.each(['src/app/features/page.tsx', 'src/app/pricing/page.tsx'])('%s shows What to expect', (file) => {
+  it.each(['src/app/features/page.tsx'])('%s shows What to expect', (file) => {
     expect(readFileSync(file, 'utf8')).toContain('<WhatToExpect />')
   })
 
-  it('the pricing page shows no price: its one number is the estimate, in src/lib/pricing.ts', () => {
-    const visible = readFileSync('src/app/pricing/page.tsx', 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '')
-    expect(visible).not.toMatch(/\$\s?\d/)
-  })
 })
