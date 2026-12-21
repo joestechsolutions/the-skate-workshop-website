@@ -55,6 +55,16 @@ describe('StoreButtons QR codes', () => {
     }
   })
 
+  it('spaces the badge columns wide apart where the codes show, so one code can be scanned alone', () => {
+    render(<StoreButtons />)
+    expect(screen.getByTestId('store-buttons').className).toContain('min-[768px]:gap-x-48')
+  })
+
+  it('keeps the small footer buttons close together', () => {
+    render(<StoreButtons size="sm" />)
+    expect(screen.getByTestId('store-buttons').className).not.toContain('gap-x-48')
+  })
+
   it('shows no QR code in the small footer buttons', () => {
     render(<StoreButtons size="sm" />)
     expect(screen.queryAllByTestId('store-qr')).toHaveLength(0)

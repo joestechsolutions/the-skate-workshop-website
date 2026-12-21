@@ -16,6 +16,8 @@ interface StoreButtonsProps {
 // are hidden, since a phone visitor just taps the badge; 768 px is written out because this site's md is 1200 px.
 // The codes are files in public/qr/, drawn from the addresses in src/lib/stores.ts and checked against them by
 // src/test/store-qr.test.ts.
+// Where the codes show, the badge columns sit 12rem apart so the clear space between the two 112 px codes is more than
+// twice a code's width: a phone camera aimed at one code doesn't catch the other.
 export default function StoreButtons({ center = false, size = 'lg', playStoreUrl = PLAY_STORE_URL }: StoreButtonsProps) {
   const h = size === 'lg' ? 'h-12 sm:h-14' : 'h-10'
   const showQr = size === 'lg'
@@ -39,7 +41,10 @@ export default function StoreButtons({ center = false, size = 'lg', playStoreUrl
   )
 
   return (
-    <div className={`flex flex-wrap items-start gap-3 ${center ? 'justify-center' : ''}`}>
+    <div
+      className={`flex flex-wrap items-start gap-3 ${showQr ? 'min-[768px]:gap-x-48' : ''} ${center ? 'justify-center' : ''}`}
+      data-testid="store-buttons"
+    >
       <div className="flex flex-col items-center">
         <a
           href={APP_STORE_URL}
