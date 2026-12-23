@@ -43,7 +43,6 @@ export default function Navigation() {
                   priority
                   quality={100}
                   style={{
-                    imageRendering: 'crisp-edges',
                     WebkitFontSmoothing: 'antialiased',
                     MozOsxFontSmoothing: 'grayscale'
                   }}
