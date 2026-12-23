@@ -20,7 +20,6 @@ export default function Footer() {
                   className="object-contain w-full h-full antialiased"
                   quality={100}
                   style={{
-                    imageRendering: 'crisp-edges',
                     WebkitFontSmoothing: 'antialiased',
                     MozOsxFontSmoothing: 'grayscale'
                   }}
