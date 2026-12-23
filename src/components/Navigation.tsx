@@ -35,7 +35,7 @@ export default function Navigation() {
             >
               <div className="relative w-16 h-16 flex items-center justify-center">
                 <Image
-                  src="/images/logo/tsw-logo.png?v=3"
+                  src="/images/logo/tsw-logo.png?v=4"
                   alt="The Skate Workshop"
                   width={64}
                   height={64}

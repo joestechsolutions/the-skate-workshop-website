@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="flex items-center space-x-4 mb-6">
               <div className="relative w-14 h-14 flex items-center justify-center">
                 <Image
-                  src="/images/logo/tsw-logo.png?v=3"
+                  src="/images/logo/tsw-logo.png?v=4"
                   alt="The Skate Workshop App Logo"
                   width={56}
                   height={56}
