@@ -43,6 +43,19 @@ export default function Footer() {
             </p>
             <h3 className="font-heading text-white mt-6 mb-4">Get the app</h3>
             <StoreButtons size="sm" />
+            <a
+              href="https://www.instagram.com/theskateworkshop.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="The Skate Workshop on Instagram"
+              className="mt-4 -ml-2.5 inline-flex h-11 w-11 items-center justify-center text-ink-muted hover:text-white transition-colors"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
           </div>
 
           {/* Platform */}
