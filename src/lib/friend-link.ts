@@ -9,17 +9,29 @@ const CODE = /^[0-9a-f]{32}$/i
 const SCHEME = 'skateworkshop'
 const PACKAGE = 'com.theskateworkshop.v3'
 
+/** The code of a whole link, or null. Never echoes anything else. */
+export const friendCode = (k: unknown): string | null => (typeof k === 'string' && CODE.test(k) ? k : null)
+
 /**
- * The address that opens the app on this link, or null for anything that is not a whole code. Never echoes the input.
- *
- * Any app may claim a scheme and catch what is sent to it. On Android the address therefore names our package: the
- * browser hands it to that app or to none, and then opens Google Play, without the code
- * (https://developer.chrome.com/docs/android/intents). An iPhone has no such address; there the scheme stays until the
- * app is built with verified links (the app's docs/runbook.md, "Friend links").
+ * The bare scheme. Any app may claim one and be handed the code, so it is for iPhones and iPads only, which have nothing
+ * else until the app is built with verified links (the app's docs/runbook.md, "Friend links").
  */
-export function friendDeepLink(k: unknown, userAgent: string | null): string | null {
-  if (typeof k !== 'string' || !CODE.test(k)) return null
-  if (!/android/i.test(userAgent ?? '')) return `${SCHEME}://friend?k=${k}`
-  const fallback = PLAY_STORE_URL ? `S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};` : ''
-  return `intent://friend?k=${k}#Intent;scheme=${SCHEME};package=${PACKAGE};${fallback}end`
+export const appleLink = (code: string): string => `${SCHEME}://friend?k=${code}`
+
+/**
+ * The address that opens the app on this link in this browser, or null where there is none to trust: a computer, a
+ * browser that does not say what it is. An Android phone (in desktop mode it says "X11; Linux") gets an address that
+ * names our package: the browser hands it to that app or to none, and then opens Google Play, without the code
+ * (https://developer.chrome.com/docs/android/intents).
+ */
+export function friendDeepLink(code: string, userAgent: string | null): string | null {
+  const agent = userAgent ?? ''
+  if (/android|x11; linux/i.test(agent)) {
+    const fallback = PLAY_STORE_URL ? `S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};` : ''
+    return `intent://friend?k=${code}#Intent;scheme=${SCHEME};package=${PACKAGE};${fallback}end`
+  }
+  return /iphone|ipad|ipod/i.test(agent) ? appleLink(code) : null
 }
+
+/** An iPad says it is a Mac, and so does an iPhone asked for the desktop site: the page has to look whether it is touched. */
+export const saysMac = (userAgent: string | null): boolean => /macintosh/i.test(userAgent ?? '')

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import OpenInApp from '@/components/OpenInApp'
 import StoreButtons from '@/components/StoreButtons'
-import { friendDeepLink } from '@/lib/friend-link'
+import { appleLink, friendCode, friendDeepLink, saysMac } from '@/lib/friend-link'
 
 // Where a friend's link lands: one button opens the app, and the two stores are there for who has no app yet. It does not
 // open the app by itself: on a phone without the app Safari would answer with an error page.
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export default async function FriendPage({ searchParams }: Props) {
-  const open = friendDeepLink((await searchParams).k, (await headers()).get('user-agent'))
+  const code = friendCode((await searchParams).k)
+  const userAgent = (await headers()).get('user-agent')
 
   return (
     <div className="pt-20 min-h-screen flex items-center">
@@ -33,18 +35,8 @@ export default async function FriendPage({ searchParams }: Props) {
             One of you films a trick, the other has to match it. Miss it and you take a letter. You can be in two different cities.
           </p>
 
-          {open ? (
-            <div className="mt-10">
-              <a
-                href={open}
-                className="inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-brand-primary px-8 text-lg font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-              >
-                Open in the app
-              </a>
-              <p className="text-body-sm text-white/60 mt-4 max-w-md mx-auto">
-                Nothing happens? Get the app first, on your phone. If you have it, open this page in Safari or Chrome.
-              </p>
-            </div>
+          {code ? (
+            <OpenInApp href={friendDeepLink(code, userAgent)} ifTouched={saysMac(userAgent) ? appleLink(code) : null} />
           ) : (
             <p className="text-body text-white mt-10">This link is not complete. Ask your friend to send it again.</p>
           )}
@@ -54,9 +46,9 @@ export default async function FriendPage({ searchParams }: Props) {
               No app yet?
             </h2>
             <StoreButtons center />
-            {open && (
+            {code && (
               <p className="text-body-sm text-white/60 mt-6 max-w-md mx-auto">
-                Get it and sign up. Then come back to this page and tap Open in the app.
+                Get it and sign up. Then open this link again on your phone.
               </p>
             )}
           </section>
