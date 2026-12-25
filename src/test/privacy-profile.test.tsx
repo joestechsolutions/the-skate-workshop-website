@@ -11,7 +11,7 @@ describe('Profiles in the privacy policy', () => {
     expect(screen.getByRole('heading', { name: 'Your profile' })).toBeTruthy()
     expect(
       screen.getByText(
-        "A skater can answer three questions in Your profile: stance, what they skate, and the year they started. Each is picked from a list, and each is optional. A skater's coach sees the answers. While a skater asks to join a crew, the coach they asked and the app's owners see them too. Crew-mates see an answer only if the skater chooses to show it to the crew. A coach can write a profile in Settings: a few lines about them, highlights, the year they started coaching, what they coach and at which levels, the languages they speak, and links to their own pages. A skater who is choosing a coach sees it once that coach is shown in the list, and the app's owners see it too. Your profile is deleted with your account."
+        "A skater can answer three questions in Your profile: stance, what they skate, and the year they started. Each is picked from a list, and each is optional. A skater's coach sees the answers. While a skater asks to join a crew, the coach they asked and the app's owners see them too. Crew-mates see an answer only if the skater chooses to show it to the crew. A coach can write a profile in Settings: a few lines about them, highlights, the year they started coaching, what they coach and at which levels, the languages they speak, and links to their own pages. A skater who is choosing a coach sees it once that coach is shown in the list, and the app's owners see it too. The app also keeps which of its languages you use it in, and shows that language on your profile. A skater's coach sees it. Crew-mates see it too, unless the skater is 18 or younger this year or gave no birth year. A coach's skaters see the coach's. Your profile is deleted with your account."
       )
     ).toBeTruthy()
   })
@@ -19,7 +19,7 @@ describe('Profiles in the privacy policy', () => {
   it('Children counts the profile answers, and the date moved', () => {
     render(<PrivacyPage />)
     expect(
-      screen.getByText(/We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, and which days they open the app\./)
+      screen.getByText(/We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, the language they use the app in, and which days they open the app\./)
     ).toBeTruthy()
     expect(screen.getByText('Last Updated: December 25, 2026')).toBeTruthy()
   })
