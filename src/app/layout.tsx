@@ -19,12 +19,12 @@ export const metadata: Metadata = {
   authors: [{ name: 'The Skate Workshop App' }],
   icons: {
     icon: [
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png?v=5', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png?v=5', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.ico?v=5', sizes: 'any' },
     ],
-    shortcut: '/favicon.ico',
-    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    shortcut: '/favicon.ico?v=5',
+    apple: { url: '/apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' },
   },
   manifest: '/site.webmanifest',
   openGraph: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: 'The Skate Workshop App',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png?v=5',
         width: 1200,
         height: 630,
         alt: 'The Skate Workshop App Logo',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The Skate Workshop App | Mobile Skateboarding Coaching',
     description: 'Backed by Willy Santos. Mobile app for skaters.',
-    images: ['/og-image.png'],
+    images: ['/og-image.png?v=5'],
   },
 }
 
