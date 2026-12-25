@@ -21,6 +21,7 @@ describe('Emails in the privacy policy', () => {
       )
     ).toBeTruthy()
     expect(screen.getByText(/Resend — sends the optional weekly email to a parent or guardian and the app's other emails/)).toBeTruthy()
-    expect(screen.getByText('Last Updated: December 18, 2026')).toBeTruthy()
+    expect(screen.getByText(/keep a private copy of it until the report is reviewed, for 30 days at most/)).toBeTruthy()
+    expect(screen.getByText('Last Updated: December 25, 2026')).toBeTruthy()
   })
 })
