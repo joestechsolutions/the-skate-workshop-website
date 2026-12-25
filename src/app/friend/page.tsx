@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import StoreButtons from '@/components/StoreButtons'
 import { friendDeepLink } from '@/lib/friend-link'
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export default async function FriendPage({ searchParams }: Props) {
-  const open = friendDeepLink((await searchParams).k)
+  const open = friendDeepLink((await searchParams).k, (await headers()).get('user-agent'))
 
   return (
     <div className="pt-20 min-h-screen flex items-center">
