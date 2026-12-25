@@ -21,6 +21,6 @@ describe('Profiles in the privacy policy', () => {
     expect(
       screen.getByText(/We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, and which days they open the app\./)
     ).toBeTruthy()
-    expect(screen.getByText('Last Updated: December 18, 2026')).toBeTruthy()
+    expect(screen.getByText('Last Updated: December 25, 2026')).toBeTruthy()
   })
 })

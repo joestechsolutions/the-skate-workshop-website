@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Privacy Policy</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: December 18, 2026
+              Last Updated: December 25, 2026
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Data Retention</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  We keep your account data in our active systems while your account is active. When an account is deleted, its content and personal information are removed from those systems. What cannot be removed at once: database backups, until they age out; a bug report that was already turned into a ticket; crash reports. Two things stay on purpose: a clip your coach turned into one of their drills stays as the coach&apos;s drill, and the record of a safety report stays until that report&apos;s own end date. We also keep anything the law requires us to keep.
+                  We keep your account data in our active systems while your account is active. When an account is deleted, its content and personal information are removed from those systems. What cannot be removed at once: database backups, until they age out; a bug report that was already turned into a ticket; crash reports. Two things stay on purpose: a clip your coach turned into one of their drills stays as the coach&apos;s drill, and the record of a safety report stays until that report&apos;s own end date. If somebody reports a video, a photo or a voice message, we may also keep a private copy of it until the report is reviewed, for 30 days at most, even if it or the account is deleted in the meantime. Only the people who review reports can open that copy. We also keep anything the law requires us to keep.
                 </p>
               </div>
 

@@ -23,5 +23,6 @@ describe('Delete your account page', () => {
     expect(screen.getByText(/videos and voice notes/)).toBeTruthy()
     expect(screen.getByText(/they are kept for 7 days/)).toBeTruthy()
     expect(screen.getByText(/at most 90 days/)).toBeTruthy()
+    expect(screen.getByText(/that somebody reported, until the report is reviewed and for 30 days at most/)).toBeTruthy()
   })
 })

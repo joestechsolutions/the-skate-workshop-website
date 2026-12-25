@@ -67,6 +67,7 @@ export default function DeleteAccountPage() {
                   <li>A bug report that was already turned into a ticket.</li>
                   <li>A clip your coach turned into one of their drills stays as the coach&apos;s drill.</li>
                   <li>The record of a safety report, until that report&apos;s own end date.</li>
+                  <li>A private copy of a video, a photo or a voice message that somebody reported, until the report is reviewed and for 30 days at most. Only the people who review reports can open it.</li>
                   <li>Anything the law requires us to keep.</li>
                 </ul>
                 <p className="text-ink-muted leading-relaxed mt-4">
