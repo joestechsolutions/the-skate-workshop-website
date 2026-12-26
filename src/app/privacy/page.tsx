@@ -99,6 +99,11 @@ export default function PrivacyPage() {
                   The app shows your coach your time zone, so they know your local time.
                 </p>
 
+                <h3 className="text-2xl font-bold text-white mb-3 mt-6">Your age range from the app store</h3>
+                <p className="text-ink-muted leading-relaxed">
+                  Some laws (in Texas, and in California from January 2027) make the App Store and Google Play tell an app a person&apos;s age range: under 13, 13 to 15, 16 to 17, or 18 and over. Where such a law covers you, the app asks the store for it when you first open the app on a phone and when you sign up. It is used only to keep the app to people 13 and older, to give people under 18 the settings made for them, and to wait for a parent&apos;s yes where the law asks for one. We do not store the range, send it to our servers or share it: the app uses it on your phone and drops it. The phone keeps only the time it was asked and whether the answer stopped the app, never an age or a reason. If the store says you are under 18 and the birthday you typed says 18 or over, your account is made without a birth year and gets the settings for people under 18. If such a law covers you and the store has not answered when you sign up, a birthday of 18 or over waits on your phone and the account has no birth year until the store answers, for a week at most. If the store says that someone under 13 is using the app, the app stops and signs them out on that phone.
+                </p>
+
                 <h3 className="text-2xl font-bold text-white mb-3 mt-6">What we do not collect in the app</h3>
                 <p className="text-ink-muted leading-relaxed">
                   We do not process payments or collect payment information anywhere in the app — there is no billing system built into it. We do not run advertising and do not sell or share your information with advertisers.
