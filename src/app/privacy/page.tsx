@@ -160,7 +160,7 @@ export default function PrivacyPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Your Privacy Rights</h2>
                 <p className="text-ink-muted leading-relaxed mb-4">
-                  You can delete your account in the app: open Settings, then Delete account. A skater&apos;s account is deleted right away: videos and voice notes first, then conversations and progress, then the sign-in. A coach&apos;s account holds other people&apos;s conversations and clips, so a coach asks in the app and we delete it by hand within 30 days and email when it is done.
+                  You can delete your account in the app: open Settings, then Delete account. A skater&apos;s account is nearly always deleted right away. When that can&apos;t be done automatically, and always for a coach, we delete it by hand within 30 days and email when it is done. A coach&apos;s account holds other people&apos;s conversations and clips, so a coach asks in the app and we delete it by hand within 30 days and email when it is done.
                 </p>
                 <p className="text-ink-muted leading-relaxed mb-4">
                   You can also email <a href="mailto:privacy@theskateworkshop.app" className="text-white underline decoration-brand-primary underline-offset-2 hover:decoration-brand-red-light">privacy@theskateworkshop.app</a> to ask what we hold about you, request a copy, ask for a correction, or ask for deletion. If you&apos;re in California, the UK, or the EU, these are rights you have in law; we&apos;ll do it either way.
