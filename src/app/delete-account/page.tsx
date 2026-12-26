@@ -41,7 +41,7 @@ export default function DeleteAccountPage() {
                   <li>Type DELETE and tap Delete my account.</li>
                 </ol>
                 <p className="text-ink-muted leading-relaxed mt-4">
-                  A skater&apos;s account is deleted right away. A coach&apos;s account holds other people&apos;s conversations and clips, so a coach taps Ask to delete my account in the same place and we delete it by hand within 30 days, then email to say it is done.
+                  A skater&apos;s account is nearly always deleted right away. When that can&apos;t be done automatically, and always for a coach, we delete it by hand within 30 days and email when it is done. A coach&apos;s account holds other people&apos;s conversations and clips, so a coach taps Ask to delete my account in the same place and we delete it by hand within 30 days, then email to say it is done.
                 </p>
               </div>
 
