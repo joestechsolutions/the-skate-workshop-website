@@ -34,7 +34,12 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // The second reader's page tells no other site where somebody comes from. The rule above would win over what the route
+      // itself sends; for the same header the last rule that matches counts.
+      { source: '/second-reader', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
+    ]
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',

@@ -40,5 +40,8 @@ done
 check 400 "GET /recap/stop (no token)" "$BASE/recap/stop"
 check 400 "POST /recap/stop (no token)" -X POST "$BASE/recap/stop"
 
+# The second reader's page is the same for everybody and asks nothing by itself: a plain GET shows it.
+check 200 "GET /second-reader" "$BASE/second-reader"
+
 if (( FAILS > 0 )); then echo "smoke: $FAILS check(s) failed on $BASE" >&2; exit 1; fi
 echo "smoke: all checks passed on $BASE"
