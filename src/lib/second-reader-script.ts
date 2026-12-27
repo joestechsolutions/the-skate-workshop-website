@@ -98,15 +98,18 @@ export const SCRIPT = String.raw`
   }
 
   // ---- asking
-  /** done gets every answer but the three that end the page; failed says that nothing came back. */
-  function ask(action, more, done, failed) {
+  /**
+   * on: what to do with each answer this step can get. The three that end the page are seen to here; no answer, or one that
+   * is in neither, is "it did not work", never "nothing waits".
+   */
+  function ask(action, more, on, failed) {
     if (busy || !token) return;
     busy = true;
     var mine = ++turn, over = false;
     // What was pressed says that it is on its way, and has its own words again when the answer is there.
-    var on = pressed, words = [];
-    while (on && on.firstChild) words.push(on.removeChild(on.firstChild));
-    if (on) on.appendChild(document.createTextNode(W.wait));
+    var node = pressed, words = [];
+    while (node && node.firstChild) words.push(node.removeChild(node.firstChild));
+    if (node) node.appendChild(document.createTextNode(W.wait));
     say(W.wait);
     var body = { action: action, token: token, device: device };
     for (var key in more) if (Object.prototype.hasOwnProperty.call(more, key)) body[key] = more[key];
@@ -117,12 +120,13 @@ export const SCRIPT = String.raw`
       if (mine !== turn) return;
       busy = false;
       live.textContent = '';
-      if (on) { empty(on); for (var i = 0; i < words.length; i++) on.appendChild(words[i]); }
-      if (!answer || typeof answer.status !== 'string') { failed(); return; }
-      if (answer.status === 'invalid') plain(W.invalid);
-      else if (answer.status === 'expired') renew(W.expired);
-      else if (answer.status === 'other_device') renew(fill(W.otherDevice, { at: when(answer.opened_at) }));
-      else done(answer);
+      if (node) { empty(node); for (var i = 0; i < words.length; i++) node.appendChild(words[i]); }
+      var status = answer && answer.status;
+      if (status === 'invalid') plain(W.invalid);
+      else if (status === 'expired') renew(W.expired);
+      else if (status === 'other_device') renew(fill(W.otherDevice, { at: when(answer.opened_at) }));
+      else if (typeof status === 'string' && Object.prototype.hasOwnProperty.call(on, status)) on[status](answer);
+      else failed();
     }
     request.open('POST', URL_, true);
     request.timeout = 20000;
@@ -149,7 +153,7 @@ export const SCRIPT = String.raw`
   function renew(text) {
     var box = el('div');
     add(box, button(W.again, function () {
-      ask('again', {}, function () { empty(box); box.appendChild(el('p', W.sent)); say(W.sent); }, function () { trouble(box); });
+      ask('again', {}, { ok: function () { empty(box); box.appendChild(el('p', W.sent)); say(W.sent); } }, function () { trouble(box); });
     }));
     show(el('h1', W.title), el('p', text), box);
   }
@@ -158,12 +162,15 @@ export const SCRIPT = String.raw`
     add(box, button(W.open, function () {
       device = ownWord();
       if (!device) { plain(W.tooOld); return; }
-      ask('open', {}, list, function () { trouble(box); });
+      open(box);
     }, 'strong'));
     show(el('h1', W.title), el('p', W.before), keeps() ? null : el('p', W.forgets, 'quiet'), box);
   }
+  function open(box) {
+    ask('open', {}, { ok: function (answer) { if (answer.reports) list(answer); else trouble(box); } }, function () { trouble(box); });
+  }
   function list(answer) {
-    var reports = answer.reports && answer.reports.length ? answer.reports : [];
+    var reports = answer.reports;
     var rows = el('ul', null, 'rows');
     for (var i = 0; i < reports.length; i++) rows.appendChild(row(reports[i]));
     show(el('h1', W.list), reports.length ? rows : el('p', W.empty), answer.until ? el('p', fill(W.until, { at: when(answer.until) }), 'quiet') : null);
@@ -178,14 +185,14 @@ export const SCRIPT = String.raw`
     return item;
   }
   function read(number, box) {
-    ask('read', { number: number }, function (answer) {
-      if (answer.status !== 'ok') { show(el('h1', W.title), el('p', W.gone), back()); return; }
-      one(answer);
+    ask('read', { number: number }, {
+      ok: function (answer) { one(answer); },
+      not_found: function () { show(el('h1', W.title), el('p', W.gone), back()); }
     }, function () { trouble(box); });
   }
   function back() {
     var box = el('div', null, 'back');
-    return add(box, button(W.back, function () { ask('open', {}, list, function () { trouble(box); }); }));
+    return add(box, button(W.back, function () { open(box); }));
   }
 
   function part(title) {
@@ -195,14 +202,17 @@ export const SCRIPT = String.raw`
     return box;
   }
   function said(text) { return el('blockquote', text); }
-  function one(r) {
+  /** draft: what the reader had typed to close it, when {from} had written more in the meantime. */
+  function one(r, draft) {
     var from = (r.from && r.from.name) || W.someone, about = (r.about && r.about.name) || W.somebody;
     var names = { from: from, about: about };
     var nodes = [], i, box;
 
     nodes.push(el('h1', fill(W.number, { number: r.number })));
     nodes.push(el('p', fill(W.row, { at: when(r.at) }), 'quiet'));
+    if (draft) nodes.push(el('p', fill(W.news, names), 'news'));
     nodes.push(el('p', W.reasons[r.reason] || W.reasons.other, 'reason'));
+    if (r.urgent && !r.law && !r.closed) nodes.push(el('p', W.danger));
     if (r.closed) nodes.push(el('p', fill(W.decided, { at: when(r.closed), what: r.decided || '' })));
 
     // Before the words: what must not wait for the end of the page.
@@ -237,7 +247,7 @@ export const SCRIPT = String.raw`
 
     nodes.push(family(r, names));
     nodes.push(law(r));
-    if (!r.closed) nodes.push(decide(r));
+    if (!r.closed) nodes.push(decide(r, names, draft));
     if (r.about && r.about.is === 'their_coach') nodes.push(part(W.endTitle, el('p', fill(W.end, names))));
     nodes.push(back());
     show.apply(null, nodes);
@@ -246,8 +256,7 @@ export const SCRIPT = String.raw`
   function family(r, names) {
     var box = el('div', null, 'act');
     add(box, button(W.family, function () {
-      ask('family', { number: r.number }, function (answer) {
-        if (answer.status !== 'ok') { trouble(box); return; }
+      ask('family', { number: r.number }, { ok: function (answer) {
         empty(box);
         box.appendChild(el('h2', W.family));
         var parents = answer.parents || [];
@@ -259,21 +268,21 @@ export const SCRIPT = String.raw`
         if (!parents.length) box.appendChild(el('p', fill(W.noFamily, names)));
         box.appendChild(el('p', W.familyWritten, 'quiet'));
         say(W.familyWritten);
-      }, function () { trouble(box); });
+      } }, function () { trouble(box); });
     }));
     return box;
   }
 
   var forms = 0;
-  /** A button that asks for a few words before it does anything. */
-  function withWords(label, question, send) {
+  /** A button that asks for a few words before it does anything. draft: they stand there already. */
+  function withWords(label, question, send, draft) {
     var box = el('div', null, 'act');
     function closed(line) {
       empty(box);
       if (line) box.appendChild(el('p', line));
-      box.appendChild(button(label, opened));
+      box.appendChild(button(label, function () { opened(''); }));
     }
-    function opened() {
+    function opened(text) {
       empty(box);
       var id = 'words-' + (++forms);
       var ask_ = el('label', question);
@@ -282,6 +291,7 @@ export const SCRIPT = String.raw`
       field.id = id;
       field.rows = 3;
       field.maxLength = 500;
+      field.value = text;
       // What is written here goes to our function alone: no spelling service, no keeping.
       field.setAttribute('spellcheck', 'false');
       field.setAttribute('autocomplete', 'off');
@@ -292,7 +302,7 @@ export const SCRIPT = String.raw`
           send(words, closed, needed, function () { trouble(box); });
         }, 'strong'),
         button(W.cancel, function () { closed(null); }));
-      field.focus();
+      if (!text) field.focus();
       function needed() {
         var old = box.querySelector('.trouble');
         if (old) box.removeChild(old);
@@ -301,30 +311,31 @@ export const SCRIPT = String.raw`
         box.appendChild(line);
       }
     }
-    closed(null);
+    if (draft) opened(draft); else closed(null);
     return { box: box, say: closed };
   }
   function law(r) {
     var form = withWords(W.law, W.lawAsk, function (words, done, needed, failed) {
-      ask('law', { number: r.number, words: words }, function (answer) {
-        if (answer.status === 'words_needed') { needed(); return; }
-        if (answer.status !== 'ok') { failed(); return; }
+      ask('law', { number: r.number, words: words }, { words_needed: needed, ok: function (answer) {
         var line = fill(W.lawDone, { day: day(answer.kept_until) });
         done(line);
         say(line);
-      }, failed);
+      } }, failed);
     });
     if (r.kept_until) form.say(fill(W.lawDone, { day: day(r.kept_until) }));
     return form.box;
   }
-  function decide(r) {
+  function decide(r, names, draft) {
     return withWords(W.decide, W.decideAsk, function (words, done, needed, failed) {
-      ask('close', { number: r.number, words: words }, function (answer) {
-        if (answer.status === 'words_needed') { needed(); return; }
-        if (answer.status !== 'ok') { failed(); return; }
-        show(el('h1', answer.was_closed ? W.wasClosed : W.decideDone), back());
+      ask('close', { number: r.number, words: words }, {
+        words_needed: needed,
+        // Not closed: there is something unread. It is read again, and what was typed stays.
+        news: function () {
+          ask('read', { number: r.number }, { ok: function (answer) { one(answer, words); say(fill(W.news, names)); } }, failed);
+        },
+        ok: function (answer) { show(el('h1', answer.was_closed ? W.wasClosed : W.decideDone), back()); }
       }, failed);
-    }).box;
+    }, draft).box;
   }
 
   // ---- start, and the end

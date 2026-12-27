@@ -38,6 +38,7 @@ const STYLE = [
   '.part p{margin-bottom:.5rem}',
   '.first{border:2px solid #2C292A;border-radius:12px;padding:12px}',
   '.reason{font-weight:700}',
+  '.news{font-weight:700;border-left:4px solid #D7232B;padding:8px 12px}',
   '.quiet{color:#5E5859;font-size:.9375rem}',
   '.trouble{margin:.75rem 0 0;font-weight:700}',
   '.act{border-top:1px solid #D9D4D5;padding:1rem 0}',

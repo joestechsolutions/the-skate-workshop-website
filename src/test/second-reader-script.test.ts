@@ -213,8 +213,17 @@ describe('opening', () => {
     press('Open')
     press('Open')
     expect(screen.getAllByRole('alert')).toHaveLength(1)
-    expect(screen.getByRole('alert')).toHaveTextContent('That did not go through.')
+    expect(screen.getByRole('alert')).toHaveTextContent('It did not work. Please try again.')
     expect(screen.getByRole('button', { name: 'Open' })).toBeInTheDocument()
+  })
+
+  // An answer from a later server must never read as good news.
+  it.each([['a word it does not know', { status: 'later' }], ['no list', { status: 'ok' }], ['nothing', null], ['no status', {}], ['a name every object has', { status: 'toString' }]])('%s: it did not work, never "nothing waits"', (_what, said) => {
+    answer = () => said
+    start()
+    press('Open')
+    expect(screen.getByRole('alert')).toHaveTextContent('It did not work. Please try again.')
+    expect(text()).not.toContain('Nothing waits for you.')
   })
 
   it('one thing at a time: a second press while it asks does nothing', () => {
@@ -253,6 +262,17 @@ describe('one report', () => {
   ])('what else it can say (%#)', (over, lines) => {
     openReport(over as Body)
     for (const line of lines) expect(text()).toContain(line)
+  })
+
+  it('somebody could get hurt: the emergency number stands at the top; with the steps, or closed, it does not stand there twice', () => {
+    const line = 'If somebody is in danger now, call the local emergency number first.'
+    openReport()
+    expect(text().indexOf(line)).toBeGreaterThan(0)
+    expect(text().indexOf(line)).toBeLessThan(text().indexOf('What was reported'))
+    openReport({ law: 'yes' })
+    expect(text()).not.toContain(line)
+    openReport({ urgent: false, reason: 'bullying' })
+    expect(text()).not.toContain(line)
   })
 
   it('a closed one cannot be decided a second time; who is not her coach has no training to end', () => {
@@ -336,8 +356,35 @@ describe('what can be done', () => {
     const field = screen.getByLabelText('What was decided, in a few words?')
     fireEvent.change(field, { target: { value: 'Spoke with the family.' } })
     press('Write it down')
-    expect(screen.getByRole('alert')).toHaveTextContent('That did not go through.')
+    expect(screen.getByRole('alert')).toHaveTextContent('It did not work. Please try again.')
     expect(field).toHaveValue('Spoke with the family.')
+  })
+
+  it('she has written more in the meantime: it is read again, that is said, and what was typed is still there', () => {
+    openReport({}, { close: { status: 'news' } })
+    press('I have decided')
+    fireEvent.change(screen.getByLabelText('What was decided, in a few words?'), { target: { value: 'Spoke with the family.' } })
+    serve({ more: [{ at: AT, reason: 'danger', note: 'It happened again.' }] }, { close: { status: 'news' } })
+    press('Write it down')
+    expect(asked.slice(-2).map((one) => one.action)).toEqual(['close', 'read'])
+    expect(text()).toContain('Sam has written more. Please read it before you close this.')
+    expect(text()).toContain('It happened again.')
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }))
+    expect(screen.getByLabelText('What was decided, in a few words?')).toHaveValue('Spoke with the family.')
+    serve()
+    press('Write it down')
+    expect(last()).toMatchObject({ action: 'close', words: 'Spoke with the family.' })
+    expect(text()).toContain('Closed. Thank you.')
+  })
+
+  it('she has written more, and it cannot be read just now: said, and nothing is closed', () => {
+    openReport({}, { close: { status: 'news' } })
+    press('I have decided')
+    fireEvent.change(screen.getByLabelText('What was decided, in a few words?'), { target: { value: 'x' } })
+    serve({}, { close: { status: 'news' }, read: 'down' })
+    press('Write it down')
+    expect(screen.getByRole('alert')).toHaveTextContent('It did not work.')
+    expect(text()).not.toContain('Closed. Thank you.')
   })
 
   it('closed by somebody else in the meantime, and too many words', () => {

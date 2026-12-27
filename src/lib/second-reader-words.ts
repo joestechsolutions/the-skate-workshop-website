@@ -16,7 +16,7 @@ export const WORDS = {
   otherDevice: 'This was opened on another phone or computer on {at}. Was that not you? Then somebody else has seen it.',
   again: 'Send me a new link',
   sent: 'It comes by mail in a few minutes.',
-  failed: 'That did not go through. Check your connection and try again.',
+  failed: 'It did not work. Please try again.',
   closedPage: 'You left this page. Open the link in the mail again.',
 
   list: 'What waits for you',
@@ -31,6 +31,7 @@ export const WORDS = {
   gone: 'This one is not there any more.',
 
   number: 'Number {number}',
+  danger: 'If somebody is in danger now, call the local emergency number first.',
   reasons: {
     bullying: 'Mean or bullying',
     sexual: 'Sexual or not appropriate',
@@ -66,6 +67,7 @@ export const WORDS = {
   decideAsk: 'What was decided, in a few words?',
   decideDone: 'Closed. Thank you.',
   wasClosed: 'It was closed already.',
+  news: '{from} has written more. Please read it before you close this.',
   decided: 'Closed on {at}: {what}',
   save: 'Write it down',
   cancel: 'Not now',
