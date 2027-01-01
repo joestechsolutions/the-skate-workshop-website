@@ -21,7 +21,7 @@ export default function TermsPage() {
           <div className="max-w-4xl mx-auto">
             <h1 className="heading-xl mb-6">Terms of Service</h1>
             <p className="text-xl text-ink-muted">
-              Last Updated: December 15, 2026
+              Last Updated: January 1, 2027
             </p>
           </div>
         </div>
@@ -42,9 +42,9 @@ export default function TermsPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-white mb-4">Beta status</h2>
+                <h2 className="text-3xl font-bold text-white mb-4">Bugs and changes</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  Beta software can have bugs, can lose data, and can change without notice. Use it accordingly, and tell us when something breaks — that's what the beta is for.
+                  The app can have bugs, can lose data, and can change without notice. Keep your own copy of any clip you can't afford to lose, and tell us when something breaks.
                 </p>
               </div>
 
@@ -95,7 +95,7 @@ export default function TermsPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Pricing and coach compensation</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  The Service is currently free during the beta period. We are not currently charging for any tier, subscription, or coaching session through the app. If that changes, we'll tell you the price and give you a clear chance to accept or decline before you're ever charged — not a retroactive bill for something you already assumed was free.
+                  The Service is currently free. We are not currently charging for any tier, subscription, or coaching session through the app. If that changes, we'll tell you the price and give you a clear chance to accept or decline before you're ever charged — not a retroactive bill for something you already assumed was free.
                 </p>
                 <p className="text-ink-muted leading-relaxed mt-4">
                   If a coach is compensated for coaching arranged around the app, that arrangement is between the coach and whoever pays them — the Service does not process payments, collect a platform fee, or guarantee any specific split. We are not a party to that arrangement.
@@ -142,7 +142,7 @@ export default function TermsPage() {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">Disclaimer of Warranties</h2>
                 <p className="text-ink-muted leading-relaxed">
-                  THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," ESPECIALLY GIVEN ITS BETA STATUS, WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR SECURE.
+                  THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR SECURE.
                 </p>
               </div>
 
