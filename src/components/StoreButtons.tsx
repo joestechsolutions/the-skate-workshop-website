@@ -5,6 +5,8 @@ interface StoreButtonsProps {
   center?: boolean
   /** Smaller buttons for the bottom of every page. */
   size?: 'lg' | 'sm'
+  /** Which store stands first; the App Store unless the visitor is on an Android phone (Get the app). */
+  first?: 'apple' | 'google'
   /** Override for tests; defaults to the constant in src/lib/stores.ts. */
   playStoreUrl?: string | null
 }
@@ -18,7 +20,7 @@ interface StoreButtonsProps {
 // src/test/store-qr.test.ts.
 // Where the codes show, the badge columns sit 12rem apart so the clear space between the two 112 px codes is more than
 // twice a code's width: a phone camera aimed at one code doesn't catch the other.
-export default function StoreButtons({ center = false, size = 'lg', playStoreUrl = PLAY_STORE_URL }: StoreButtonsProps) {
+export default function StoreButtons({ center = false, size = 'lg', first = 'apple', playStoreUrl = PLAY_STORE_URL }: StoreButtonsProps) {
   const h = size === 'lg' ? 'h-12 sm:h-14' : 'h-10'
   const showQr = size === 'lg'
 
@@ -40,41 +42,44 @@ export default function StoreButtons({ center = false, size = 'lg', playStoreUrl
     <img src="/badges/google-play.png" alt="Get it on Google Play" className={`${h} w-auto`} />
   )
 
+  const appStore = (
+    <div key="apple" className="flex flex-col items-center">
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block rounded-lg hover:opacity-90 transition-opacity"
+      >
+        {apple}
+      </a>
+      {qr('/qr/app-store.svg', 'the App Store', 'Scan for the App Store')}
+    </div>
+  )
+  const googlePlay = playStoreUrl ? (
+    <div key="google" className="flex flex-col items-center">
+      <a
+        href={playStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block rounded-lg hover:opacity-90 transition-opacity"
+      >
+        {play}
+      </a>
+      {qr('/qr/google-play.svg', 'Google Play', 'Scan for Google Play')}
+    </div>
+  ) : (
+    <span key="google" aria-disabled="true" className="inline-flex flex-col items-center cursor-default select-none">
+      {play}
+      <span className="mt-1 text-[11px] uppercase tracking-widest text-white/50">Coming soon</span>
+    </span>
+  )
+
   return (
     <div
       className={`flex flex-wrap items-start gap-3 ${showQr ? 'min-[768px]:gap-x-48' : ''} ${center ? 'justify-center' : ''}`}
       data-testid="store-buttons"
     >
-      <div className="flex flex-col items-center">
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block rounded-lg hover:opacity-90 transition-opacity"
-        >
-          {apple}
-        </a>
-        {qr('/qr/app-store.svg', 'the App Store', 'Scan for the App Store')}
-      </div>
-
-      {playStoreUrl ? (
-        <div className="flex flex-col items-center">
-          <a
-            href={playStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-lg hover:opacity-90 transition-opacity"
-          >
-            {play}
-          </a>
-          {qr('/qr/google-play.svg', 'Google Play', 'Scan for Google Play')}
-        </div>
-      ) : (
-        <span aria-disabled="true" className="inline-flex flex-col items-center cursor-default select-none">
-          {play}
-          <span className="mt-1 text-[11px] uppercase tracking-widest text-white/50">Coming soon</span>
-        </span>
-      )}
+      {first === 'google' ? [googlePlay, appStore] : [appStore, googlePlay]}
     </div>
   )
 }
