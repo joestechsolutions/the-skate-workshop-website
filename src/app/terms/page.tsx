@@ -55,10 +55,10 @@ export default function TermsPage() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-ink-muted ml-4">
                   <li><strong className="text-white">Athlete</strong> — optionally paired with a coach.</li>
-                  <li><strong className="text-white">Coach</strong> — identified by a coach code you distribute to your own athletes.</li>
+                  <li><strong className="text-white">Coach</strong> — answers the athletes who ask to join. We say yes to each coach account before it can be used for coaching.</li>
                 </ul>
                 <p className="text-ink-muted leading-relaxed mt-4">
-                  A coach code establishes that an athlete is one of that coach's own students — it is not a background check, a certification, or a claim by us that any coach is qualified, licensed, or safe to train with. You are responsible for who you choose to train with, on or off the app, the same as you would be for any coaching relationship arranged outside it.
+                  An athlete joins a coach by asking, and the coach says yes or no, or by accepting a coach we suggest. None of these is a background check, a certification, or a claim by us that any coach is qualified, licensed, or safe to train with. You are responsible for who you choose to train with, on or off the app, the same as you would be for any coaching relationship arranged outside it.
                 </p>
                 <p className="text-ink-muted leading-relaxed mt-4">
                   You're responsible for what happens under your account. Tell us if you think someone else has access to it.
@@ -112,7 +112,7 @@ export default function TermsPage() {
                   <li>Attempt to gain unauthorized access to any part of the Service</li>
                   <li>Interfere with or disrupt the Service or its infrastructure</li>
                   <li>Use automated systems to access the Service without our permission</li>
-                  <li>Impersonate any person or entity, including a coach code that isn't yours to use</li>
+                  <li>Impersonate any person or entity, including a coach you are not</li>
                   <li>Collect other users' information without their consent</li>
                   <li>Transmit viruses or other harmful code</li>
                 </ul>
