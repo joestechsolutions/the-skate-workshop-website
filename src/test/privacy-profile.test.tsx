@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import PrivacyPage from '../app/privacy/page'
 
 // Dec 18 2026: profiles reach the stores with the app's 3.0.5 notes. The paragraph is word for word the app's own
-// in-app Privacy entry "Your profile" (src/legal-documents/index.ts there), and Children counts the answers among
+// in-app Privacy entry "Your profile" (src/legal-documents/master.json there), and Children counts the answers among
 // what a young skater gives. Each sentence was checked against the app's server files 0067, 0078, 0085 and 0086.
 describe('Profiles in the privacy policy', () => {
   it('Your profile, word for word, under its own heading', () => {
@@ -19,8 +19,8 @@ describe('Profiles in the privacy policy', () => {
   it('Children counts the profile answers, and the date moved', () => {
     render(<PrivacyPage />)
     expect(
-      screen.getByText(/We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, the language they use the app in, and which days they open the app\./)
+      screen.getByText(/We collect the minimum: name, email, birth year, the videos and photos they send or keep for themselves, their messages and voice notes, a profile photo if they set one, their trick progress and sessions, the profile answers they choose to give, their time zone, a parent's email if they add one, the language they use the app in, and which days they open the app\./)
     ).toBeTruthy()
-    expect(screen.getByText('Last Updated: December 25, 2026')).toBeTruthy()
+    expect(screen.getByText('Last Updated: January 2, 2027')).toBeTruthy()
   })
 })

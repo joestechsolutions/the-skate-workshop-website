@@ -5,7 +5,6 @@ import RootLayout from '../app/layout'
 // Mock child components to avoid rendering depth
 vi.mock('@/components/Navigation', () => ({ default: () => <div data-testid="nav" /> }))
 vi.mock('@/components/Footer', () => ({ default: () => <div data-testid="footer" /> }))
-vi.mock('@vercel/analytics/next', () => ({ Analytics: () => <div data-testid="analytics" /> }))
 
 // Mock next/font/google
 vi.mock('next/font/google', () => ({
