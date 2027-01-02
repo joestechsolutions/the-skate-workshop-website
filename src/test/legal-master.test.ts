@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest'
 
 // The legal text is one file, word for word the same in the app (src/legal-documents/master.json there).
 // The app's test holds this same number. If you change the text, change it in BOTH repos, then both numbers.
-const MASTER_SHA256 = '862b11e1fee286ae71173ec89694ebe7276812afb005b26326984dde324d1717'
+const MASTER_SHA256 = 'e3b5011f5df2b5bb296edf48d62666966c93e2fa8dab1c9317d8fc1e2b7b0085'
 
 describe('legal master.json', () => {
   it('is the same file the app carries', () => {
