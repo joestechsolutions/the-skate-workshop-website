@@ -59,7 +59,7 @@
     ],
     [
       "p",
-      "Used only when you choose to film or record a drill — never in the background."
+      "Used only when you choose to film, record a drill or record a voice message — never in the background."
     ],
     [
       "h3",
@@ -123,7 +123,7 @@
     ],
     [
       "p",
-      "The park map is drawn by Google Maps on app builds that carry it, and by OpenFreeMap (from OpenStreetMap data) on older ones: when you open the map, your phone asks that service for the area on screen. When you search the map, the words you type and the rough area the map is showing go to Photon, a place search run by komoot. Each of them sees your phone's internet address, as any website does. None receives your name, your email or anything from your account. What Google does with what it receives is covered by the [Google Privacy Policy](https://policies.google.com/privacy), and using the map means accepting the [Google Maps/Google Earth Additional Terms of Service](https://maps.google.com/help/terms_maps.html). The app does not read where your phone is, so it sends no location of yours to any of them."
+      "The park map is drawn by Google Maps on app builds that carry it, and by OpenFreeMap (from OpenStreetMap data) on older ones: when you open the map, your phone asks that service for the area on screen. When you search the map, the words you type and the rough area the map is showing go to Photon, a place search run by komoot. A park's card or page may also show Google's photo of that park, which your phone loads from Google. Each of these services sees your phone's internet address, as any website does. None receives your name, your email or anything from your account. What Google does with what it receives is covered by the [Google Privacy Policy](https://policies.google.com/privacy), and using the map means accepting the [Google Maps/Google Earth Additional Terms of Service](https://maps.google.com/help/terms_maps.html). The app does not read where your phone is, so it sends no location of yours to any of them."
     ],
     [
       "h3",
@@ -155,7 +155,7 @@
     ],
     [
       "p",
-      "We do not process payments or collect payment information anywhere in the app — there is no billing system built into it. We do not run advertising and do not sell or share your information with advertisers."
+      "We do not process payments or collect payment information anywhere in the app — there is no billing system built into it. We do not sell your data. We do not run advertising and do not share your information with advertisers."
     ],
     [
       "h2",
@@ -275,7 +275,7 @@
     ],
     [
       "p",
-      "The Skate Workshop is for people 13 and older. Sign-up asks for a birthday; if it shows someone under 13, no account is made and the app deletes the sign-in that was just started. If that deletion cannot finish (for example, with no signal), that sign-in stays until we remove it. We collect the minimum: name, email, birth year, the clips sent to the coach, the profile answers they choose to give, the language they use the app in, and which days they open the app. We rely on what is entered: we do not check anyone's age or identity against documents. If you're a parent or guardian and believe a child under 13 has an account, email [privacy@theskateworkshop.app](mailto:privacy@theskateworkshop.app) and we will delete it. See also our [Terms of Service](/terms) for how this affects who's agreeing to what."
+      "The Skate Workshop is for people 13 and older. Sign-up asks for a birthday; if it shows someone under 13, no account is made and the app deletes the sign-in that was just started. If that deletion cannot finish (for example, with no signal), that sign-in stays until we remove it. We collect the minimum: name, email, birth year, the videos and photos they send or keep for themselves, their messages and voice notes, a profile photo if they set one, the profile answers they choose to give, the language they use the app in, and which days they open the app. We rely on what is entered: we do not check anyone's age or identity against documents. If you're a parent or guardian and believe a child under 13 has an account, email [privacy@theskateworkshop.app](mailto:privacy@theskateworkshop.app) and we will delete it. See also our [Terms of Service](/terms) for how this affects who's agreeing to what."
     ],
     [
       "h2",
@@ -497,7 +497,7 @@
     ],
     [
       "p",
-      "TO THE MAXIMUM EXTENT PERMITTED BY LAW, JOE'S TECH SOLUTIONS LLC SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE SERVICE, INCLUDING ANY DISPUTE, INJURY, OR LOSS ARISING FROM A COACHING RELATIONSHIP FORMED THROUGH THE SERVICE. SKATEBOARDING CARRIES INHERENT PHYSICAL RISK; THE SERVICE IS A VIDEO REVIEW AND COMMUNICATION TOOL, NOT A SUBSTITUTE FOR IN-PERSON COACHING, SAFETY EQUIPMENT, OR YOUR OWN JUDGMENT."
+      "TO THE MAXIMUM EXTENT PERMITTED BY LAW, JOE'S TECH SOLUTIONS LLC SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE SERVICE, INCLUDING ANY DISPUTE, INJURY, OR LOSS ARISING FROM A COACHING RELATIONSHIP FORMED THROUGH THE SERVICE. SKATEBOARDING CARRIES INHERENT PHYSICAL RISK; THE SERVICE IS A VIDEO REVIEW AND COMMUNICATION TOOL, NOT A SUBSTITUTE FOR IN-PERSON COACHING, SAFETY EQUIPMENT, OR YOUR OWN JUDGMENT. OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO THE AMOUNT YOU PAID US (CURRENTLY ZERO) IN THE 12 MONTHS BEFORE THE CLAIM."
     ],
     [
       "h2",
