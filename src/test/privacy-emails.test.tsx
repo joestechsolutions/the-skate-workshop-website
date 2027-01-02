@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import PrivacyPage from '../app/privacy/page'
 
-// Dec 16 2026: the two paragraphs word for word; the app's in-app Privacy (src/legal-documents/index.ts) carries the same
+// Dec 16 2026: the two paragraphs word for word; the app's in-app Privacy (src/legal-documents/master.json) carries the same
 // two texts under the same headings. The logo loads only in emails to coaches and owners; the app's own emails go
 // through Resend, as the parents' weekly email does.
 describe('Emails in the privacy policy', () => {
@@ -22,6 +22,6 @@ describe('Emails in the privacy policy', () => {
     ).toBeTruthy()
     expect(screen.getByText(/Resend — sends the optional weekly email to a parent or guardian and the app's other emails/)).toBeTruthy()
     expect(screen.getByText(/keep a private copy of it until the report is reviewed, for 30 days at most/)).toBeTruthy()
-    expect(screen.getByText('Last Updated: December 25, 2026')).toBeTruthy()
+    expect(screen.getByText('Last Updated: January 2, 2027')).toBeTruthy()
   })
 })
